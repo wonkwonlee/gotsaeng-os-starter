@@ -2,6 +2,13 @@
 
 목표: **30분 안에** 자기 컴퓨터에서 `Vault inspect해줘`가 동작하게 만드는 것.
 
+> **두 가지 지름길이 있습니다.**
+> - 개발 환경이 아무것도 없다 (터미널·git을 써본 적 없다) → **[00. 아무것도 없는 상태에서 시작하기](00-zero-to-ready.md)**
+> - AI에게 통째로 시키고 싶다 → 저장소 루트의 [`SETUP_AGENT.md`](../SETUP_AGENT.md).
+>   Claude Code나 Codex에 "이 저장소의 SETUP_AGENT.md 읽고 세팅해줘"라고 하면 됩니다.
+>
+> 이 문서는 **터미널을 쓰는 사람이 직접 설치하는** 경로입니다.
+
 ---
 
 ## 1단계. Obsidian 설치 (5분)
@@ -23,9 +30,10 @@ git이 없으면 GitHub 페이지에서 **Code → Download ZIP**으로 받아 �
 
 Obsidian을 열고 → **Open folder as vault** → 방금 만든 폴더 선택.
 
-> ⚠️ `vault` 폴더 안에는 `.claude/`, `.gitkeep` 같은 숨김 파일이 있다.
-> `cp -R`로 폴더째 복사하면 같이 따라오지만, Finder에서 드래그하면 빠질 수 있다.
-> 터미널을 쓰는 편이 안전하다.
+> ⚠️ `vault` 폴더 안에는 `.claude/`처럼 점으로 시작하는 숨김 폴더가 있다. 여기에 워크플로우가 들어 있다.
+> **폴더 아이콘 자체를 복사**하면(`cp -R` 또는 Finder에서 폴더 드래그) 전부 따라온다.
+> 폴더를 열고 안의 항목을 `Cmd+A`로 선택해 복사하면 숨김 파일이 빠진다 — 이 경우만 조심하면 된다.
+> 복사 후 `ls -a`로 `.claude`가 있는지 확인하면 확실하다.
 
 ## 3단계. AI 에이전트 붙이기 (10분)
 
@@ -75,9 +83,14 @@ claude
 
 터미널이 부담스러우면 [Claude 데스크톱 앱](https://claude.ai/download)을 설치하고,
 앱에서 **vault 폴더를 연결(Add folder)** 하면 된다.
-같은 `CLAUDE.md`를 읽고 같은 워크플로우가 동작한다. 스킬 지원은 버전에 따라 다를 수 있다.
+데스크톱 앱에는 Claude Code가 **이미 들어 있다** — Node.js도, CLI 설치도 필요 없다.
+CLI와 같은 엔진이고 설정을 공유하므로 `CLAUDE.md`도, `.claude/skills/`의 워크플로우도 그대로 동작한다.
 
 **지인에게 권하기 가장 쉬운 길이다.** 명령어를 한 줄도 치지 않아도 된다.
+자세한 단계는 → [00. 아무것도 없는 상태에서 시작하기](00-zero-to-ready.md) 6단계.
+
+> Windows에서 로컬 폴더 세션을 쓰려면 [Git for Windows](https://git-scm.com/downloads/win)가 설치돼 있어야 한다.
+> Mac은 대부분 이미 들어 있다.
 
 ### 길 C — 다른 에이전트 (Codex, Gemini CLI, Cursor 등)
 

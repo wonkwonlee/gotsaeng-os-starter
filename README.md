@@ -30,33 +30,60 @@ Obsidian 폴더 하나 + 지시문 파일 두 개 + 스킬 여섯 개가 전부�
 
 ---
 
-## 5분 안에 시작하기
+## 시작하기 — 세 갈래
 
-```bash
-# 1. 받기
-git clone https://github.com/wonkwonlee/gotsaeng-os-starter.git
-cd gotsaeng-os-starter
+### ⚡ 갈래 1. AI에게 시키기 (제일 쉬움)
 
-# 2. vault 폴더를 원하는 위치에 복사 (이름은 마음대로)
-cp -R vault ~/Documents/my-vault
+Claude Code, Claude 데스크톱 앱, Codex, Gemini CLI 등 **파일을 다룰 수 있는 AI**에게
+아래를 그대로 복사해 붙여넣으세요.
 
-# 3. Obsidian에서 "Open folder as vault" → ~/Documents/my-vault 선택
-
-# 4. 터미널에서 그 폴더로 이동해 Claude Code 실행
-cd ~/Documents/my-vault
-claude
+```
+https://github.com/wonkwonlee/gotsaeng-os-starter 의 SETUP_AGENT.md 를 읽고,
+그 절차대로 내 컴퓨터에 갓생 OS를 세팅해줘.
+설치 위치랑 내 삶의 도메인은 나한테 먼저 물어봐줘.
 ```
 
-첫 명령어는 이거 하나면 된다:
+AI가 저장소를 받아오고, 설치 위치와 도메인을 물어보고, 폴더를 만들고, 검증까지 한 뒤
+"이제 Obsidian에서 이 폴더를 여세요"까지 안내합니다.
+
+지시서는 [`SETUP_AGENT.md`](SETUP_AGENT.md)에 있습니다 — 사람이 읽으라고 쓴 문서가 아니라
+**에이전트가 따라 하도록 쓴 절차서**입니다. 무엇을 묻고, 무엇을 덮어쓰지 않고,
+무엇을 검증하는지가 명시되어 있습니다.
+
+> 이미 Obsidian을 쓰고 있어도 됩니다. AI가 기존 vault에 얹는 모드(MODE B)로 처리합니다 —
+> 당신의 기존 노트는 건드리지 않습니다.
+
+### 🐣 갈래 2. 아무것도 안 깔려 있음
+
+터미널을 열어본 적 없고, git이 뭔지 모른다면
+→ **[docs/00. 아무것도 없는 상태에서 시작하기](docs/00-zero-to-ready.md)**
+
+명령어를 한 줄도 치지 않습니다. Obsidian + Claude 데스크톱 앱만 설치하면 됩니다.
+필요한 것과 비용부터 정리되어 있습니다.
+
+### 🛠 갈래 3. 터미널을 씀
+
+```bash
+git clone https://github.com/wonkwonlee/gotsaeng-os-starter.git
+cp -R gotsaeng-os-starter/vault ~/Documents/my-vault
+cd ~/Documents/my-vault && claude
+```
+
+Obsidian에서 **Open folder as vault** → 그 폴더 선택.
+플러그인·동기화·문제 해결은 → **[docs/01. 설치](docs/01-setup-obsidian.md)**
+
+---
+
+## 첫 명령
+
+어느 갈래로 왔든, 첫 명령은 이거 하나입니다.
 
 ```
 Vault inspect해줘. 지금 상태 리포트해줘.
 ```
 
-AI가 `CLAUDE.md` → `permissions.md` → `index.md`를 읽고 현황을 보고한다.
-아무것도 편집하지 않는다. 여기서부터 시작이다.
-
-자세한 설치(Node, Claude Code, Obsidian 플러그인)는 **[docs/01-setup-obsidian.md](docs/01-setup-obsidian.md)**.
+AI가 `CLAUDE.md` → `permissions.md` → `index.md`를 읽고 현황을 보고합니다.
+**아무것도 편집하지 않습니다.** 여기서부터 시작입니다.
 
 ---
 
@@ -113,12 +140,14 @@ vault/
 
 | 문서 | 내용 |
 |---|---|
+| [00. 완전 처음부터](docs/00-zero-to-ready.md) | 개발 환경이 아무것도 없는 사람용. 계정·구독·앱 설치부터 |
 | [01. 설치](docs/01-setup-obsidian.md) | Obsidian + Claude Code 설치, 플러그인, 동기화 |
 | [02. 첫 2주](docs/02-first-week.md) | 빈 vault 앞에서 뭘 해야 하는지 (가장 많이 막히는 지점) |
 | [03. 워크플로우](docs/03-workflows.md) | 6개 워크플로우를 실제로 어떻게 쓰는가 |
 | [04. 커스터마이즈](docs/04-customize.md) | 자기 삶의 도메인으로 바꾸기 |
 | [05. Notion 버전](docs/05-notion.md) | Notion으로 쓰고 싶은 사람을 위한 버전과 그 한계 |
 | [06. FAQ](docs/06-faq.md) | 왜 Obsidian인가, 프라이버시, 비용, 흔한 오해 |
+| [SETUP_AGENT.md](SETUP_AGENT.md) | **AI 에이전트용 설치 절차서** — 사람이 읽을 필요는 없습니다 |
 
 ---
 
