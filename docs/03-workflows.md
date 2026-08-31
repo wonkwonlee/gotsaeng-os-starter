@@ -1,112 +1,124 @@
-# 03. 워크플로우
+# 03. Workflows
 
-전체 사용설명서는 vault 안에 들어 있다 —
+> 🇰🇷 한국어 버전: [03-workflows.ko.md](03-workflows.ko.md)
+
+The full usage guide lives inside the vault —
 **[`vault/00_System/workflows/usage-guide.md`](../vault/00_System/workflows/usage-guide.md)**.
-워크플로우별로 "언제 쓰나 / 어떻게 말하나 / AI가 하는 것 / 하지 않는 것"이 정리되어 있다.
+For each workflow it lays out "when to use it / how to phrase it / what the AI does / what it
+doesn't do."
 
-이 문서는 그 위의 지도다.
+This doc is the map that sits above that.
 
 ---
 
-## 8개 워크플로우, 3개 연산
+## 8 workflows, 3 operations
 
-원래 LLM Wiki 패턴은 연산이 셋뿐이다. 나머지는 그 변주다.
+The original LLM Wiki pattern really only has three operations. Everything else is a variation
+on them.
 
-| 연산 | 워크플로우 | 스킬 |
+| Operation | Workflows | Skills |
 |---|---|---|
-| **Ingest** (넣기) | Ingest · Triage · Synthesize · Reflection Extraction | `ingest-source` `triage-inbox` `extract-reflection` |
-| **Query** (묻기) | Answer a Query | — |
-| **Lint** (정리) | Wiki Lint | `wiki-lint` |
-| (운영) | Inspect · Project Update · Daily Rollup | `daily-rollup` `new-note` |
+| **Ingest** | Ingest · Triage · Synthesize · Reflection Extraction | `ingest-source` `triage-inbox` `extract-reflection` |
+| **Query** | Answer a Query | — |
+| **Lint** | Wiki Lint | `wiki-lint` |
+| (Operations) | Inspect · Project Update · Daily Rollup | `daily-rollup` `new-note` |
 
-스킬은 `vault/.claude/skills/`에 마크다운 파일로 들어 있다. 자연어로 부르면 AI가 알아서 찾는다.
-**절차를 바꾸고 싶으면 그 파일을 고치면 된다** — 그게 이 시스템에서 프로그래밍에 해당하는 행위다.
+The skills live as Markdown files in `vault/.claude/skills/`. Call them in plain language and the
+AI finds the right one on its own.
+**Want to change a procedure? Edit that file.** That's what counts as "programming" in this
+system.
 
 ---
 
-## 자주 쓰는 조합
+## Combinations you'll use often
 
 ```
-📥 새 자료가 쌓였을 때
+📥 When new material piles up
 Inspect → Triage → Ingest → Synthesize
 
-🗓 주간 루틴 (일요일 15분)
+🗓 Weekly routine (15 min every Sunday)
 Daily Rollup → Triage → Project Update
 
-🔭 월간 점검 (한 시간)
-Wiki Lint (전체) → Reflection Extraction → Synthesize
+🔭 Monthly checkup (one hour)
+Wiki Lint (full) → Reflection Extraction → Synthesize
 
-❓ 결정이 필요할 때
-Answer a Query → Synthesize (답을 페이지로 저장) → Project Update
+❓ When you need to make a decision
+Answer a Query → Synthesize (save the answer as a page) → Project Update
 ```
 
 ---
 
-## 프롬프트 카드 (복붙용)
+## Prompt cards (copy-paste)
 
 ```text
-# 현황 파악
-Vault inspect해줘. 편집하지 말고 상태만 리포트해줘.
+# Get a status report
+Inspect the vault. Don't edit anything, just report the current state.
 
-# 캡처 정리
-01_Capture triage해줘. 분류하고 wiki 추출 후보도 알려줘.
+# Clean up the inbox
+Triage 01_Capture. Sort it and flag candidates worth extracting to the wiki.
 
-# 자료 통합
-이거 ingest해줘: [링크/내용]
-단순 요약 말고 기존 wiki 페이지에 통합하고, 모순이 있으면 표시해줘.
+# Integrate a piece of material
+Ingest this: [link/content]
+Don't just summarize it — integrate it into the existing wiki pages, and flag any
+contradictions.
 
-# 주제 합성
-[주제] 관련 노트 전부 찾아서 synthesize해줘.
-사실과 해석을 분리하고, 불확실한 건 Open Questions에 남겨줘. 저장 위치도 제안해줘.
+# Synthesize a topic
+Find every note related to [topic] and synthesize them.
+Separate fact from interpretation, leave anything uncertain in Open Questions, and suggest
+where to save it.
 
-# 회고 패턴 추출
-03_Reflection에서 반복 패턴 추출해줘.
-과잉 해석 없이, 3회 이상 반복된 것만. 원문은 건드리지 말고.
+# Extract reflection patterns
+Extract recurring patterns from 03_Reflection.
+No over-interpretation — only things that repeated 3+ times. Don't touch the source notes.
 
-# 주간 롤업
-이번 주 daily rollup 해줘. 실제 진전과 가짜 진척을 구분해줘.
+# Weekly rollup
+Do this week's daily rollup. Separate what actually moved forward from what just looks like
+progress.
 
-# 위키 점검
-10_Wiki lint해줘. 고아 노트, 중복, 모순, 낡은 주장 찾아줘. 편집 전에 계획 먼저.
+# Wiki checkup
+Lint 10_Wiki. Find orphan notes, duplicates, contradictions, and stale claims. Plan before you
+edit.
 
-# 지식 질의
-내 vault 기준으로 [질문]. 답이 쓸모 있으면 위키 페이지로 저장해줘.
+# Ask a question
+Based on my vault, [question]. If the answer is useful, save it as a wiki page.
 ```
 
 ---
 
-## 좋은 지시의 세 가지 특징
+## Three traits of a good instruction
 
-1. **범위를 준다** — "vault 정리해줘"(✗) vs "10_Wiki/30_Technical만 lint해줘"(○)
-2. **편집 권한을 명시한다** — "리포트만 해줘" / "계획 먼저 보여줘" / "바로 적용해줘"
-3. **판단 기준을 준다** — "3회 이상 반복된 것만" / "2024년 이후 자료만" / "확신 없으면 tentative로 표시"
+1. **Give it a scope** — "clean up the vault" (✗) vs. "lint just 10_Wiki/30_Technical" (○)
+2. **State the edit permission** — "report only" / "show me a plan first" / "apply it directly"
+3. **Give it a judgment criterion** — "only things that repeated 3+ times" / "only material from
+   2024 onward" / "mark anything uncertain as tentative"
 
 ---
 
-## 워크플로우를 새로 만들려면
+## Building a new workflow
 
-`vault/.claude/skills/` 안의 파일 하나를 복사해서 고치면 된다. 형식은 이게 전부다:
+Copy one of the files in `vault/.claude/skills/` and edit it. That's the whole format:
 
 ```markdown
 ---
 name: my-workflow
 description: >
-  언제 이 스킬을 써야 하는지. AI가 이 문장을 보고 호출 여부를 판단하므로
-  "~할 때 사용한다"로 구체적으로 쓴다.
+  When this skill should be used. The AI decides whether to call it based on this sentence,
+  so be specific — "use this when ~".
 ---
 
-# 워크플로우 이름
+# Workflow name
 
-호출되면:
+When called:
 
-1. 무엇을 읽는가
-2. 무엇을 판단하는가
-3. 무엇을 쓰는가
+1. What it reads
+2. What it judges
+3. What it writes
 
 Allowed edit paths: `...`
 Never edit: `...`
 ```
 
-**마지막 두 줄이 제일 중요하다.** 편집 가능 경로를 명시하지 않은 스킬은 사고를 친다.
+**The last two lines matter most.** A skill without explicit editable paths is an accident
+waiting to happen.
 
-다음 → **[04. 커스터마이즈](04-customize.md)**
+Next → **[04. Customize](04-customize.md)**

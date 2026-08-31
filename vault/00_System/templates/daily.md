@@ -14,30 +14,30 @@ tags:
 
 << [[<% tp.date.now("YYYY-MM-DD", -1) %>]] | [[<% tp.date.now("YYYY-MM-DD", 1) %>]] >>
 
-## 오늘의 일기
+## Today's Journal
 
-<!-- 그냥 편하게. 오늘 있었던 일, 느낀 것, 생각.
-     이 폴더는 Human-Owned다 — AI가 절대 고쳐 쓰지 않는다. 문장이 엉망이어도 상관없다. -->
+<!-- Whatever comes to mind. What happened today, how it felt, what you're thinking.
+     This folder is Human-Owned — AI never rewrites it. Messy sentences are fine. -->
 
 
 
 ---
 
-## 루틴 체크
+## Routine Check
 
 - [ ] 
 - [ ] 
 
-## 몸
+## Body
 
-<!-- 운동, 컨디션, 수면. 예: 벤치 60kg 5x5 / 러닝 3km / 6시간 잤고 오후에 처짐 -->
+<!-- Exercise, condition, sleep. E.g.: bench 60kg 5x5 / ran 3km / slept 6 hours, dragged in the afternoon -->
 
 
-## 가볍게 남기기 (쓰고 싶은 것만)
+## Quick Log (only if you feel like it)
 
-- 🎯 오늘 한 걸음:
-- 💡 배운 것 / 떠오른 생각:
-- 📌 캡처 / 내일 할 일:
+- 🎯 One step today:
+- 💡 Something learned / a thought that surfaced:
+- 📌 Capture / tomorrow's to-do:
 
-<!-- 이 세 줄이 이 시스템의 연료다.
-     주간 롤업(daily-rollup)과 반복 패턴 추출(extract-reflection)이 여기서 재료를 가져간다. -->
+<!-- These three lines are the fuel for this system.
+     The weekly rollup (daily-rollup) and pattern extraction (extract-reflection) pull their raw material from here. -->

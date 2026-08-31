@@ -40,7 +40,7 @@ Claude Code, Claude 데스크톱 앱, Codex, Gemini CLI 등 **파일을 다룰 �
 아래를 그대로 복사해 붙여넣으세요.
 
 ```
-https://github.com/wonkwonlee/gotsaeng-os-starter 의 SETUP_AGENT.md 를 읽고,
+https://github.com/wonkwonlee/gotsaeng-os-starter 의 SETUP_AGENT.ko.md 를 읽고,
 그 절차대로 내 컴퓨터에 갓생 OS를 세팅해줘.
 설치 위치랑 내 삶의 도메인은 나한테 먼저 물어봐줘.
 ```
@@ -48,7 +48,7 @@ https://github.com/wonkwonlee/gotsaeng-os-starter 의 SETUP_AGENT.md 를 읽고,
 AI가 저장소를 받아오고, 설치 위치와 도메인을 물어보고, 폴더를 만들고, 검증까지 한 뒤
 "이제 Obsidian에서 이 폴더를 여세요"까지 안내합니다.
 
-지시서는 [`SETUP_AGENT.md`](SETUP_AGENT.md)에 있습니다 — 사람이 읽으라고 쓴 문서가 아니라
+지시서는 [`SETUP_AGENT.ko.md`](SETUP_AGENT.ko.md)에 있습니다 (영어 기본판은 [`SETUP_AGENT.md`](SETUP_AGENT.md)) — 사람이 읽으라고 쓴 문서가 아니라
 **에이전트가 따라 하도록 쓴 절차서**입니다. 무엇을 묻고, 무엇을 덮어쓰지 않고,
 무엇을 검증하는지가 명시되어 있습니다.
 
@@ -58,7 +58,7 @@ AI가 저장소를 받아오고, 설치 위치와 도메인을 물어보고, 폴
 ### 🐣 갈래 2. 아무것도 안 깔려 있음
 
 터미널을 열어본 적 없고, git이 뭔지 모른다면
-→ **[docs/00. 아무것도 없는 상태에서 시작하기](docs/00-zero-to-ready.md)**
+→ **[docs/00. 아무것도 없는 상태에서 시작하기](docs/00-zero-to-ready.ko.md)**
 
 명령어를 한 줄도 치지 않습니다. Obsidian + Claude 데스크톱 앱만 설치하면 됩니다.
 필요한 것과 비용부터 정리되어 있습니다.
@@ -72,7 +72,7 @@ cd ~/Documents/my-vault && claude
 ```
 
 Obsidian에서 **Open folder as vault** → 그 폴더 선택.
-플러그인·동기화·문제 해결은 → **[docs/01. 설치](docs/01-setup-obsidian.md)**
+플러그인·동기화·문제 해결은 → **[docs/01. 설치](docs/01-setup-obsidian.ko.md)**
 
 ---
 
@@ -134,7 +134,7 @@ vault/
 | **Wiki Lint** | 월 1회 점검 | `10_Wiki lint해줘. 계획 먼저 보여줘` |
 | **New Note** | 새 노트 만들 때 | `기술 위키 페이지 하나 만들어줘: [주제]` |
 
-전체 사용설명서: **[vault/00_System/workflows/usage-guide.md](vault/00_System/workflows/usage-guide.md)**
+전체 사용설명서: **[vault/00_System/workflows/usage-guide.ko.md](vault/00_System/workflows/usage-guide.ko.md)**
 
 ---
 
@@ -142,14 +142,14 @@ vault/
 
 | 문서 | 내용 |
 |---|---|
-| [00. 완전 처음부터](docs/00-zero-to-ready.md) | 개발 환경이 아무것도 없는 사람용. 계정·구독·앱 설치부터 |
-| [01. 설치](docs/01-setup-obsidian.md) | Obsidian + Claude Code 설치, 플러그인, 동기화 |
-| [02. 첫 2주](docs/02-first-week.md) | 빈 vault 앞에서 뭘 해야 하는지 (가장 많이 막히는 지점) |
-| [03. 워크플로우](docs/03-workflows.md) | 6개 워크플로우를 실제로 어떻게 쓰는가 |
-| [04. 커스터마이즈](docs/04-customize.md) | 자기 삶의 도메인으로 바꾸기 |
-| [05. Notion 버전](docs/05-notion.md) | Notion으로 쓰고 싶은 사람을 위한 버전과 그 한계 |
-| [06. FAQ](docs/06-faq.md) | 왜 Obsidian인가, 프라이버시, 비용, 흔한 오해 |
-| [SETUP_AGENT.md](SETUP_AGENT.md) | **AI 에이전트용 설치 절차서** — 사람이 읽을 필요는 없습니다 |
+| [00. 완전 처음부터](docs/00-zero-to-ready.ko.md) | 개발 환경이 아무것도 없는 사람용. 계정·구독·앱 설치부터 |
+| [01. 설치](docs/01-setup-obsidian.ko.md) | Obsidian + Claude Code 설치, 플러그인, 동기화 |
+| [02. 첫 2주](docs/02-first-week.ko.md) | 빈 vault 앞에서 뭘 해야 하는지 (가장 많이 막히는 지점) |
+| [03. 워크플로우](docs/03-workflows.ko.md) | 6개 워크플로우를 실제로 어떻게 쓰는가 |
+| [04. 커스터마이즈](docs/04-customize.ko.md) | 자기 삶의 도메인으로 바꾸기 |
+| [05. Notion 버전](docs/05-notion.ko.md) | Notion으로 쓰고 싶은 사람을 위한 버전과 그 한계 |
+| [06. FAQ](docs/06-faq.ko.md) | 왜 Obsidian인가, 프라이버시, 비용, 흔한 오해 |
+| [SETUP_AGENT.ko.md](SETUP_AGENT.ko.md) | **AI 에이전트용 설치 절차서** — 사람이 읽을 필요는 없습니다 (영어 기본판: [SETUP_AGENT.md](SETUP_AGENT.md)) |
 
 ---
 
@@ -162,7 +162,7 @@ vault/
 자동 유지보수 — 이 시스템의 가장 큰 가치 — 가 빠진다.
 
 솔직한 권고: **Obsidian으로 시작하라.** 마크다운 파일이라 언제든 Notion으로 옮길 수 있지만,
-반대 방향은 어렵다. 자세한 비교는 [docs/05-notion.md](docs/05-notion.md).
+반대 방향은 어렵다. 자세한 비교는 [docs/05-notion.ko.md](docs/05-notion.ko.md).
 
 ---
 

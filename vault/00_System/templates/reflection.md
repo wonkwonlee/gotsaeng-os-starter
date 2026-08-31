@@ -13,8 +13,8 @@ tags:
 
 # <% tp.file.title %>
 
-> **Human-Owned.** AI는 이 글을 읽고 패턴만 뽑아간다. 원문을 다시 쓰지 않는다.
-> 다듬지 말고 그냥 써라 — 날것이어야 나중에 쓸모가 있다.
+> **Human-Owned.** AI reads this and extracts patterns, nothing more. It doesn't rewrite the original.
+> Don't polish it, just write — it's only useful later if it's raw.
 
 ## Raw Thought
 
@@ -30,11 +30,11 @@ tags:
 
 ## Possible Links
 
-<!-- 10_Wiki/10_Self/ 아래에 만들어질 페이지들. 아직 없으면 빈 링크로 둬도 된다. -->
+<!-- Pages that will eventually live under 10_Wiki/10_Self/. Leave the links empty if they don't exist yet. -->
 
 - [[decision-patterns]]
 - [[recurring-themes]]
 
 ## LLM Extraction Notes
 
-> 원문을 고치지 말 것. 주제만 추출할 것.
+> Don't touch the original. Extract themes only.

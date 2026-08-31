@@ -10,12 +10,14 @@ tags:
 ---
 # Permission Model
 
-> 이 파일이 시스템의 심장이다. AI가 무엇을 만질 수 있고 무엇을 만질 수 없는지를 정한다.
-> **가장 중요한 규칙: 사람이 쓴 날것의 글은 AI가 다시 쓰지 않는다.**
+> 🇰🇷 한국어 버전: [permissions.ko.md](permissions.ko.md)
+
+> This file is the heart of the system. It decides what the AI can and can't touch.
+> **Most important rule: the AI never rewrites raw, human-written text.**
 
 ## LLM-Owned
 
-에이전트가 자유롭게 생성·편집·리팩터·연결해도 되는 곳:
+The agent may freely create, edit, refactor, and link here:
 
 - `10_Wiki/`
 - `80_Output/`
@@ -24,7 +26,7 @@ tags:
 
 ## Human-Owned
 
-에이전트는 읽고 요약할 수 있지만, **원문을 다시 쓰면 안 되는 곳**:
+The agent may read and summarize, but **must never rewrite the original text**:
 
 - `02_Daily/`
 - `03_Reflection/`
@@ -32,34 +34,34 @@ tags:
 
 ## Project-Collaborative
 
-에이전트가 설계 문서, 태스크 파일, 아키텍처 노트, 프로젝트 위키 페이지를 편집해도 되는 곳:
+The agent may edit design docs, task files, architecture notes, and project wiki pages here:
 
 - `20_Projects/`
-- `30_Career/` (단, 없는 성과를 지어내지 않는다)
+- `30_Career/` (never fabricate achievements that aren't real)
 
-삭제하면 안 되는 것:
+Must never delete:
 
 - `raw-notes/`
 - `experiments/`
-- 의사결정 로그 (decision logs)
+- decision logs
 
 ## Immutable Sources
 
-읽기만 가능, 수정 불가:
+Read-only, never modified:
 
 - `40_Research/source-notes/`
-- `40_Research/conversations/` — 원본 LLM 대화 로그(="광석"). 위키로 ingest만 하고 절대 고쳐 쓰지 않는다
+- `40_Research/conversations/` — raw LLM conversation logs (the "ore"). Ingest into the wiki only; never rewrite
 - `50_Assets/`
-- 원본 PDF, 스크린샷, 익스포트 파일
+- original PDFs, screenshots, exported files
 
 ## Never Touch
 
-명시적 지시가 없으면 건드리지 않는다:
+Without an explicit instruction:
 
 - `.obsidian/`
 - `.git/`
 
-## 운영 원칙
+## Operating principle
 
-사람이 쓴 노트는 날것의 인지 재료다. 원래 표현을 보존하라.
-고쳐 쓰는 대신 `10_Wiki/`에 합성을 만들어라.
+Human-written notes are raw cognitive material. Preserve the original wording.
+Build synthesis in `10_Wiki/` instead of rewriting the source.

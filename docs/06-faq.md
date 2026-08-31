@@ -1,119 +1,128 @@
 # 06. FAQ
 
-### 이거 RAG랑 뭐가 다른가?
+> 🇰🇷 한국어 버전: [06-faq.ko.md](06-faq.ko.md)
 
-RAG는 질문할 때마다 원본에서 답을 다시 끌어낸다. **아무것도 남지 않는다.**
-6개월을 써도 첫날과 같은 상태다.
+### How is this different from RAG?
 
-이 시스템은 자료가 들어올 때 AI가 그걸 **기존 위키 페이지에 통합한다.**
-개념이 갱신되고, 페이지가 연결되고, 모순이 표시된다.
-질문을 던질 때는 이미 정리가 끝나 있다.
+RAG re-derives an answer from the source every time you ask. **Nothing accumulates.**
+Use it for six months and it's still exactly where it started.
 
-비유하자면 RAG는 매번 도서관에서 책을 다시 찾는 것이고, 이건 노트를 쓰는 것이다.
+This system integrates incoming material **into existing wiki pages** as it arrives.
+Concepts get updated, pages get cross-linked, contradictions get flagged.
+By the time you ask a question, the organizing is already done.
 
----
-
-### 왜 AI 메모리 기능을 안 쓰고 이걸 쓰나?
-
-써도 된다. 병행하면 더 좋다. 다만 다른 물건이다.
-
-AI 메모리는 **AI가 당신을 기억**한다 — 불투명하고, 그 서비스 안에만 있고, 당신이 직접 고칠 수 없다.
-이 시스템은 **당신이 지식을 소유**한다 — 마크다운 파일이라 열어보고, 고치고, 옮기고,
-다른 AI에 물려줄 수 있다.
+Think of RAG as re-finding the book in the library every time; this is taking notes.
 
 ---
 
-### 프라이버시는? 내 일기를 AI에 다 보내는 건데.
+### Why not just use the AI's memory feature instead of this?
 
-맞다. 정직하게 말하면 **AI가 읽은 내용은 그 AI 회사의 서버를 거친다.**
-일기, 회고, 재무 메모가 여기 들어간다는 걸 알고 시작해야 한다.
+You can — they work well together. But they're different things.
 
-완화하는 방법:
-
-- 정말 민감한 자료는 **다른 vault**에 둔다. 접근 금지 지시문은 약속이지 샌드박스가 아니다.
-- `CLAUDE.md`의 "절대 건드리지 않음"에 폴더를 추가한다 (느슨한 1차 방어선).
-- 로컬 모델(Ollama 등)을 쓰는 에이전트를 붙인다. 품질은 떨어지지만 파일이 밖으로 안 나간다.
-- vault를 공개 git 저장소에 올리지 않는다. (제일 흔한 사고다.)
+AI memory is **the AI remembering you** — opaque, locked inside that one service, not something
+you can edit directly.
+This system is **you owning the knowledge** — Markdown files you can open, edit, move, and hand
+off to a different AI entirely.
 
 ---
 
-### 돈이 얼마나 드나?
+### What about privacy? My diary is going to the AI.
 
-- **Obsidian** — 개인 사용 무료
-- **Claude Code** — Pro / Max / Team / Enterprise 구독 필요. 무료 플랜에는 없다
-- **Obsidian Sync** — 선택. iCloud나 Dropbox로 대체 가능
-- **이 킷** — 무료 (MIT)
+Correct. To be blunt: **whatever the AI reads passes through that AI company's servers.**
+Go in knowing your diary, reflections, and financial notes are part of that.
 
----
+Ways to reduce the exposure:
 
-### 노트가 몇 개나 있어야 쓸모가 생기나?
-
-경험칙으로는 **일기 15개 + ingest한 자료 5개** 즈음부터 "어? 이게 저기랑 연결되네"가 나온다.
-대략 3~4주다. 그 전까지는 대체로 밋밋하다 — 정상이니 버텨라.
-
----
-
-### 폴더 이름 앞의 숫자는 왜 있나?
-
-두 가지 일을 한다.
-
-1. 사이드바에서 **원본 → 합성 → 산출물** 순서로 정렬된다. 데이터 흐름이 눈에 보인다.
-2. AI가 경로만 보고 권한 등급을 짐작할 수 있다 (`03_`은 사람 소유, `10_`은 AI 소유).
+- Keep anything genuinely sensitive in a **separate vault.** Access-restriction instructions are
+  a promise, not a sandbox.
+- Add folders to "Never touch" in `CLAUDE.md` (a loose first line of defense).
+- Attach an agent running a local model (Ollama, etc.). Lower quality, but nothing leaves your
+  machine.
+- Don't push the vault to a public git repository. (This is the most common accident.)
 
 ---
 
-### AI가 내 일기를 고쳐 쓸까 봐 무섭다.
+### How much does this cost?
 
-그래서 `permissions.md`가 있다. `02_Daily/`와 `03_Reflection/`은 **Human-Owned**로 선언되어 있고,
-`CLAUDE.md`의 행동 규칙에도 명시되어 있고, 스킬 파일에도 `NEVER edit anything under 03_Reflection/`이
-박혀 있다. 세 겹이다.
-
-그래도 걱정되면 첫 달은 항상 이렇게 시작해라: **"편집하지 말고 리포트만 해줘."**
-
----
-
-### Claude 말고 다른 AI로 되나?
-
-된다. `AGENTS.md`가 `CLAUDE.md`를 가리키게 되어 있어서 Codex, Gemini CLI, Cursor 등
-`AGENTS.md`를 읽는 도구는 대체로 동작한다.
-`.claude/skills/`는 Claude Code 전용 형식이지만, 내용 자체가 절차 문서라
-"이 파일 읽고 그대로 해줘"라고 하면 다른 도구에서도 웬만큼 굴러간다.
+- **Obsidian** — free for personal use
+- **Claude Code** — needs a Pro / Max / Team / Enterprise subscription. Not on the free plan
+- **Obsidian Sync** — optional. iCloud or Dropbox work as a substitute
+- **This kit** — free (MIT)
 
 ---
 
-### 이미 노트가 수백 개 있다. 옮길 수 있나?
+### How many notes before this becomes useful?
 
-옮기지 마라. **한 번에는.**
-
-1. 먼저 빈 vault로 시작해서 2주를 살아본다.
-2. 워크플로우가 손에 익으면, 기존 노트를 `01_Capture/inbox/`에 통째로 붓는다.
-3. `01_Capture triage해줘. 100개씩 나눠서.` 로 나눠서 처리한다.
-
-한 번에 다 넣으면 AI가 엉뚱하게 분류하고, 당신은 그걸 고치다 지친다.
+Rule of thumb: around **15 diary entries plus 5 ingested pieces of material** is where you
+start getting "wait, this connects to that" moments. Roughly 3–4 weeks. Before that it's mostly
+flat — that's normal, push through it.
 
 ---
 
-### 매일 얼마나 써야 하나?
+### Why do folder names start with numbers?
 
-- 일기: **하루 3분** (세 줄)
-- 주간 롤업: **일요일 15분**
-- 월간 점검: **한 달에 한 시간**
+Two things:
 
-이보다 많이 쓰고 있다면 시스템이 당신을 부리고 있는 것이다. 줄여라.
-
----
-
-### 위키가 안 쌓인다.
-
-거의 항상 **ingest를 안 해서**다. 위키는 일기만으로는 자라지 않는다.
-읽은 아티클, 논문, 유튜브 요약, AI와 나눈 좋은 대화 — 외부 자료가 들어와야 자란다.
-
-일주일에 하나만 넣어도 1년이면 50개다.
+1. It sorts the sidebar in **raw → synthesis → output** order. The data flow becomes visible.
+2. The AI can guess a permission tier from the path alone (`03_` is human-owned, `10_` is
+   AI-owned).
 
 ---
 
-### 이 킷을 고쳐도 되나?
+### I'm worried the AI will rewrite my diary.
 
-고쳐야 한다. MIT 라이선스다.
-**6개월 뒤에도 원본과 똑같이 생겼다면 뭔가 잘못된 것이다.**
-[04. 커스터마이즈](04-customize.md)가 그 이야기다.
+That's exactly what `permissions.md` is for. `02_Daily/` and `03_Reflection/` are declared
+**Human-Owned**, it's spelled out in `CLAUDE.md`'s behavioral rules, and skill files have
+`NEVER edit anything under 03_Reflection/` baked in. Three layers.
+
+Still worried? Start every month with: **"Report only, don't edit anything."**
+
+---
+
+### Does this work with AI other than Claude?
+
+Yes. `AGENTS.md` is set up to point to `CLAUDE.md`, so tools like Codex, Gemini CLI, and Cursor
+that read `AGENTS.md` mostly work.
+`.claude/skills/` is Claude Code's own format, but the content is just procedure documents, so
+telling another tool "read this file and follow it" gets you most of the way there too.
+
+---
+
+### I already have hundreds of notes. Can I migrate them?
+
+Don't — **not all at once.**
+
+1. Start with an empty vault and live in it for two weeks first.
+2. Once the workflows feel natural, dump your existing notes into `01_Capture/inbox/` wholesale.
+3. Process them in batches: `Triage the inbox, 100 at a time.`
+
+Dump everything in at once and the AI misclassifies things faster than you can fix them, and
+you'll burn out correcting it.
+
+---
+
+### How much time does this take daily?
+
+- Diary: **3 minutes a day** (three lines)
+- Weekly rollup: **15 minutes on Sunday**
+- Monthly checkup: **one hour a month**
+
+If you're spending more than that, the system is running you. Cut back.
+
+---
+
+### The wiki isn't growing.
+
+Almost always because **you're not ingesting anything.** The wiki barely grows from diary
+entries alone. Articles you read, papers, video summaries, a good conversation with an AI —
+outside material has to come in for it to grow.
+
+Feed it just one thing a week and that's 50 a year.
+
+---
+
+### Can I modify this kit?
+
+You should. It's MIT licensed.
+**If it looks exactly like the original six months from now, something went wrong.**
+[04. Customize](04-customize.md) is the whole story on that.

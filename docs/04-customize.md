@@ -1,104 +1,113 @@
-# 04. 커스터마이즈 — 자기 삶의 모양으로 바꾸기
+# 04. Customize — Reshape It Around Your Own Life
 
-이 킷의 폴더 이름은 **누군가 한 명의 삶**에서 나왔다. 커리어, 기술, 창업, 투자, 건강.
-당신의 삶은 다른 모양일 것이다.
+> 🇰🇷 한국어 버전: [04-customize.ko.md](04-customize.ko.md)
 
-**6개월 뒤 이 vault가 원본과 똑같이 생겼다면, 뭔가 잘못된 것이다.**
+The folder names in this kit came from **one specific person's life**: career, tech, founding a
+company, investing, health. Your life is shaped differently.
+
+**If this vault looks identical to the original six months from now, something went wrong.**
 
 ---
 
-## 고칠 순서
+## Order to make changes in
 
-### 1순위 — `10_Wiki/`의 하위 도메인 (첫 주에)
+### Priority 1 — the sub-domains under `10_Wiki/` (in week one)
 
-이게 가장 중요하고, 가장 개인적이다. 기본값:
+This is the most important change, and the most personal. The defaults:
 
 ```
 10_Self  20_Career  30_Technical  40_Founder  50_Investing  60_Health  90_Synthesis
 ```
 
-**대체 예시**
+**Alternative sets**
 
-| 사람 | 도메인 |
+| Person | Domains |
 |---|---|
-| 대학원생 | `10_Self` `20_Research` `30_Methods` `40_Teaching` `50_Writing` `90_Synthesis` |
-| 디자이너 | `10_Self` `20_Craft` `30_Clients` `40_Inspiration` `50_Business` `90_Synthesis` |
-| 의료인 | `10_Self` `20_Clinical` `30_Literature` `40_Teaching` `50_Admin` `90_Synthesis` |
-| 육아 중 | `10_Self` `20_Kids` `30_Household` `40_Work` `50_Finance` `90_Synthesis` |
+| Grad student | `10_Self` `20_Research` `30_Methods` `40_Teaching` `50_Writing` `90_Synthesis` |
+| Designer | `10_Self` `20_Craft` `30_Clients` `40_Inspiration` `50_Business` `90_Synthesis` |
+| Clinician | `10_Self` `20_Clinical` `30_Literature` `40_Teaching` `50_Admin` `90_Synthesis` |
+| Parenting | `10_Self` `20_Kids` `30_Household` `40_Work` `50_Finance` `90_Synthesis` |
 
-**규칙 두 개:**
-- `10_Self`와 `90_Synthesis`는 남겨라. 자기 지식과 도메인 교차 합성은 누구에게나 필요하다.
-- **5~7개를 넘기지 마라.** 도메인이 10개가 되면 아무것도 안 쌓인다.
+**Two rules:**
+- Keep `10_Self` and `90_Synthesis`. Everyone needs self-knowledge and cross-domain synthesis.
+- **Don't go past 5–7.** Once you hit ten domains, nothing accumulates in any of them.
 
-바꾼 뒤 `CLAUDE.md`의 "Vault 구조" 표와 `00_System/index.md`도 같이 고친다.
-아니면 그냥 AI에게 시켜라:
+After you change these, update the "Vault structure" table in `CLAUDE.md` and
+`00_System/index.md` to match. Or just have the AI do it:
 
 ```
-10_Wiki 하위 폴더를 [새 목록]으로 바꾸고,
-CLAUDE.md와 index.md의 관련 부분도 전부 맞춰서 고쳐줘.
+Change the 10_Wiki subfolders to [new list],
+and update every relevant part of CLAUDE.md and index.md to match.
 ```
 
-### 2순위 — 안 쓸 폴더 지우기 (첫 달에)
+### Priority 2 — delete the folders you won't use (in month one)
 
-`30_Career/`가 필요 없으면 지워라. `20_Projects/`가 안 쓰이면 지워라.
-**빈 폴더는 죄책감만 만든다.**
+Don't need `30_Career/`? Delete it. `20_Projects/` sitting unused? Delete it.
+**An empty folder only produces guilt.**
 
-지우면 `CLAUDE.md`의 표와 `permissions.md`에서도 그 줄을 빼야 한다.
+Once you delete one, remove the corresponding row from `CLAUDE.md`'s table and from
+`permissions.md`, too.
 
-### 3순위 — `CLAUDE.md`의 행동 규칙 (쓰면서 계속)
+### Priority 3 — the behavioral rules in `CLAUDE.md` (ongoing, as you use it)
 
-AI가 마음에 안 드는 행동을 할 때마다 여기 한 줄 추가한다. 이게 이 시스템의 진짜 학습 루프다.
+Every time the AI does something you don't like, add a line here. This is the actual learning
+loop of this system.
 
-실제로 자주 추가되는 것들:
+Lines that come up often in practice:
 
 ```markdown
-- 회고 노트의 감정을 해석하지 말고, 반복 빈도만 보고할 것.
-- 위키 페이지는 500단어를 넘기지 말 것. 넘으면 분할을 제안할 것.
-- 모든 답변 끝에 "이걸 위키에 저장할까요?"를 붙이지 말 것. 정말 가치 있을 때만.
-- 한 번에 5개 이상의 파일을 만들지 말 것. 먼저 계획을 보여줄 것.
-- 내 프로젝트 이름을 줄여 쓰지 말 것. 항상 전체 이름으로.
+- Don't interpret the emotions in reflection notes — only report how often they recur.
+- Keep wiki pages under 500 words. If it goes over, suggest splitting it.
+- Don't end every answer with "should I save this to the wiki?" — only ask when it's genuinely
+  worth it.
+- Don't create more than 5 files at once. Show a plan first.
+- Don't abbreviate my project names. Always use the full name.
 ```
 
-### 4순위 — 언어 정책
+### Priority 4 — language policy
 
-기본값은 "내부 위키는 모국어, 공개용은 영어"다. 한국어를 안 쓰거나, 전부 영어로 하고 싶으면
-`CLAUDE.md`의 "언어 정책" 섹션을 통째로 지우거나 바꿔라.
+By default, notes can be written in whatever language you actually think in — the wiki doesn't
+need to be monolingual, and system scaffolding (`CLAUDE.md`, `permissions.md`, frontmatter, and
+workflow names) stays in English regardless, for tooling reasons. If you want your prose to
+default to a particular language (Korean, say) in specific folders, state that explicitly in
+`CLAUDE.md`'s **Language** section — the agent follows whatever it finds there.
 
-템플릿 안의 한국어 주석도 마찬가지다.
+The same goes for any leftover Korean comments inside the templates — adjust them to whatever
+language you settle on.
 
-### 5순위 — 템플릿
+### Priority 5 — templates
 
-`00_System/templates/`의 9개 파일. 특히 `daily.md`는 **당신의 하루 모양**을 담아야 한다.
-운동 안 하면 운동 칸을 빼라. 육아 중이면 아이 관련 칸을 넣어라.
+The 9 files in `00_System/templates/`. `daily.md` especially should reflect **the actual shape of
+your day.** No exercise? Cut the exercise field. Parenting? Add a kids field.
 
-`weekly.md`와 `monthly.md`는 길다. 처음엔 절반을 지우고 시작해도 된다 —
-안 채워지는 칸이 있는 리뷰는 안 쓰게 된다.
+`weekly.md` and `monthly.md` are long. It's fine to start by deleting half of each —
+a review with fields that never get filled in just stops getting used.
 
 ---
 
-## 절대 지우면 안 되는 것
+## Never delete these
 
-| 파일 | 왜 |
+| File | Why |
 |---|---|
-| `CLAUDE.md` | 이게 없으면 그냥 폴더 더미다 |
-| `00_System/permissions.md` | 이게 없으면 AI가 당신 일기를 고쳐 쓴다 |
-| `00_System/index.md` | AI가 매번 vault 전체를 훑게 된다 (느리고 부정확하다) |
-| `00_System/log.md` | 무엇을 언제 통합했는지 추적이 끊긴다 |
+| `CLAUDE.md` | Without it, this is just a pile of folders |
+| `00_System/permissions.md` | Without it, the AI will rewrite your diary |
+| `00_System/index.md` | Without it, the AI has to scan the whole vault every time (slow and inaccurate) |
+| `00_System/log.md` | Without it, you lose track of what got integrated when |
 
 ---
 
-## 사람 소유 / AI 소유 경계를 옮기기
+## Moving the human-owned / AI-owned boundary
 
-기본값은 보수적이다. 일기와 회고를 AI가 못 고치게 되어 있다.
+The defaults are conservative — the AI can't touch your diary or reflections.
 
-**더 풀고 싶다면** (예: 일기 오타를 AI가 고쳐주길 원한다면)
-`permissions.md`에서 `02_Daily/`를 Human-Owned에서 Collaborative로 옮긴다.
+**To loosen it** (say, you want the AI to fix typos in your diary)
+Move `02_Daily/` from Human-Owned to Collaborative in `permissions.md`.
 
-**더 조이고 싶다면** (예: 특정 폴더를 AI가 아예 못 읽게)
-`CLAUDE.md`의 "절대 건드리지 않음"에 경로를 추가한다. 예를 들어 재무 자료나
-가족에 관한 노트는 `95_Private/`로 빼고 그 폴더를 접근 금지로 지정하는 사람들이 있다.
+**To tighten it** (say, you want a folder the AI can't even read)
+Add the path to "Never touch" in `CLAUDE.md`. Some people pull financial records or notes about
+family into `95_Private/` and mark that folder off-limits.
 
-> 다만 AI 에이전트의 접근 제한은 **약속이지 샌드박스가 아니다.**
-> 정말 민감한 자료는 다른 vault에 두는 편이 낫다.
+> Keep in mind: an AI agent's access restrictions are **a promise, not a sandbox.**
+> Anything genuinely sensitive belongs in a different vault.
 
-다음 → **[05. Notion 버전](05-notion.md)**
+Next → **[05. Notion version](05-notion.md)**

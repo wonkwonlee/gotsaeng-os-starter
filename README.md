@@ -56,7 +56,7 @@ agent to follow step by step: what to ask, what never to overwrite, what to veri
 ### 🐣 Path 2. Nothing installed yet
 
 Never opened a terminal, don't know what git is?
-→ **[docs/00 — Starting from absolute zero](docs/00-zero-to-ready.md)** *(Korean)*
+→ **[docs/00 — Starting from absolute zero](docs/00-zero-to-ready.md)**
 
 Not a single command to type. Just install Obsidian and the Claude desktop app.
 What you need and what it costs is laid out up front.
@@ -70,7 +70,7 @@ cd ~/Documents/my-vault && claude
 ```
 
 In Obsidian: **Open folder as vault** → select that folder.
-Plugins, sync, troubleshooting → **[docs/01 — Setup](docs/01-setup-obsidian.md)** *(Korean)*
+Plugins, sync, troubleshooting → **[docs/01 — Setup](docs/01-setup-obsidian.md)**
 
 ---
 
@@ -132,25 +132,26 @@ They live as skills under `.claude/skills/` — call them in plain language and 
 | **Wiki Lint** | Monthly check-up | `Lint 10_Wiki. Show me a plan first` |
 | **New Note** | Creating a new note | `Create a technical wiki page about: [topic]` |
 
-Full usage guide: **[vault/00_System/workflows/usage-guide.md](vault/00_System/workflows/usage-guide.md)** *(Korean)*
+Full usage guide: **[vault/00_System/workflows/usage-guide.md](vault/00_System/workflows/usage-guide.md)**
 
 ---
 
 ## Documentation
 
-> The vault templates and the guides below currently ship in Korean — the author's own working language.
-> The structure and instruction files (`CLAUDE.md`, `SETUP_AGENT.md`) work regardless of the language you
-> use with the agent; see [docs/04 — Customize](docs/04-customize.md) for how to switch the vault itself to English.
+> Every doc below ships in English by default, with a full Korean translation one click away
+> (each doc links to its `*.ko.md` sibling). Same for the vault itself — `CLAUDE.md`, the templates,
+> and the skills all have `*.ko.md` counterparts. See [docs/04 — Customize](docs/04-customize.md)
+> for reshaping the vault's language mix further.
 
 | Doc | What's in it |
 |---|---|
-| [00 — Starting from zero](docs/00-zero-to-ready.md) *(KR)* | For anyone with no dev environment at all — accounts, subscriptions, app installs |
-| [01 — Setup](docs/01-setup-obsidian.md) *(KR)* | Installing Obsidian + Claude Code, plugins, sync |
-| [02 — First two weeks](docs/02-first-week.md) *(KR)* | What to do in front of an empty vault (where most people get stuck) |
-| [03 — Workflows](docs/03-workflows.md) *(KR)* | How the 6 workflows actually get used |
-| [04 — Customize](docs/04-customize.md) *(KR)* | Reshaping it around your own life domains, incl. switching language |
-| [05 — Notion version](docs/05-notion.md) *(KR)* | For people who'd rather use Notion, and where it falls short |
-| [06 — FAQ](docs/06-faq.md) *(KR)* | Why Obsidian, privacy, cost, common misconceptions |
+| [00 — Starting from zero](docs/00-zero-to-ready.md) | For anyone with no dev environment at all — accounts, subscriptions, app installs |
+| [01 — Setup](docs/01-setup-obsidian.md) | Installing Obsidian + Claude Code, plugins, sync |
+| [02 — First two weeks](docs/02-first-week.md) | What to do in front of an empty vault (where most people get stuck) |
+| [03 — Workflows](docs/03-workflows.md) | How the 6 workflows actually get used |
+| [04 — Customize](docs/04-customize.md) | Reshaping it around your own life domains, incl. switching language |
+| [05 — Notion version](docs/05-notion.md) | For people who'd rather use Notion, and where it falls short |
+| [06 — FAQ](docs/06-faq.md) | Why Obsidian, privacy, cost, common misconceptions |
 | [SETUP_AGENT.md](SETUP_AGENT.md) | **Install procedure for AI agents** — not meant for a human to read |
 
 ---
@@ -164,7 +165,7 @@ means the AI only reaches your pages through an API — you paste material in an
 Automatic maintenance, the whole point of this system, gets thinner.
 
 Honest recommendation: **start with Obsidian.** It's Markdown, so moving to Notion later is easy;
-the reverse is not. Full comparison: [docs/05-notion.md](docs/05-notion.md) *(Korean)*.
+the reverse is not. Full comparison: [docs/05-notion.md](docs/05-notion.md).
 
 ---
 

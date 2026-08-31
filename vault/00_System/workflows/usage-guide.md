@@ -9,355 +9,356 @@ tags:
   - workflow
   - guide
 ---
-# LLM Wiki — 워크플로우 사용설명서
+# LLM Wiki — Workflow Usage Guide
 
-> **대상:** vault 운영자 본인
-> **목적:** Claude Code(또는 다른 CLI 에이전트)와 함께 vault를 운영할 때, 어떤 상황에서 어떤 워크플로우를 쓰면 되는지 빠르게 참고하는 가이드
-> **권한:** Human-Owned — Claude가 이 파일을 수정하거나 재작성하지 않는다
+> 🇰🇷 한국어 버전: [usage-guide.ko.md](usage-guide.ko.md)
 
----
-
-## 한 줄 요약
-
-| 상황                    | 워크플로우                     | 한 줄 설명              | Skills             |
-| --------------------- | ------------------------- | ------------------- | ------------------ |
-| Vault 오랜만에 열었을 때      | **Inspect**               | 현황 파악, 편집 없음        |                    |
-| 메모/클립이 inbox에 쌓였을 때   | **Triage**                | 분류 + wiki로 추출       | triage-inbox       |
-| 새 논문/아티클/자료 넣을 때      | **Ingest**                | 통합 (단순 요약 아님)       | ingest-source      |
-| 흩어진 노트를 하나로 묶을 때      | **Synthesize**            | 전략/지식 페이지 생성        |                    |
-| 회고에서 나 자신의 패턴 뽑을 때    | **Reflection Extraction** | 원본 건드리지 않고 추출       | extract-reflection |
-| 프로젝트 진행 상황 업데이트       | **Project Update**        | tasks/decisions 최신화 |                    |
-| Vault 품질 점검 (주간/월간)   | **Wiki Lint**             | 고아노트·중복·모순 탐색       | wiki-lint          |
-| Vault 기반으로 질문에 답 구할 때 | **Answer a Query**        | 내 지식으로 합성 답변        |                    |
+> **Audience:** the vault operator (you)
+> **Purpose:** a quick reference for which workflow to use in which situation when running the vault with Claude Code (or another CLI agent)
+> **Permissions:** Human-Owned — Claude does not edit or rewrite this file
 
 ---
 
-## 워크플로우 상세 사용법
+## Quick reference
+
+| Situation | Workflow | One-liner | Skills |
+| --- | --- | --- | --- |
+| Opening the vault after a while | **Inspect** | Get oriented, no edits | |
+| Notes/clips piling up in the inbox | **Triage** | Classify + extract to wiki | triage-inbox |
+| Adding a new paper/article/source | **Ingest** | Integrate (not just summarize) | ingest-source |
+| Pulling scattered notes into one place | **Synthesize** | Build a strategy/knowledge page | |
+| Pulling your own patterns out of reflections | **Reflection Extraction** | Extract without touching the originals | extract-reflection |
+| Updating project status | **Project Update** | Refresh tasks/decisions | |
+| Vault quality check (weekly/monthly) | **Wiki Lint** | Find orphans, duplicates, contradictions | wiki-lint |
+| Answering a question from the vault | **Answer a Query** | Synthesized answer from your own knowledge | |
 
 ---
 
-### 1. Inspect — "지금 vault 상태가 어때?"
-
-**언제 쓰나**
-- 오랜만에 vault를 다시 열었을 때
-- 큰 작업 시작 전 현황 파악이 필요할 때
-- Claude에게 "어디서부터 시작해야 해?" 묻고 싶을 때
-
-**어떻게 말하면 되나**
-```
-Vault inspect해줘. 지금 상태 리포트해줘.
-```
-```
-작업 시작 전에 inspect 먼저 해줘.
-```
-
-**Claude가 하는 것**
-- `CLAUDE.md` → `permissions.md` → `index.md` 순서로 읽음
-- 관련 폴더 구조 파악
-- 결과를 리포트로 정리
-
-**Claude가 하지 않는 것**
-- 아무것도 편집하지 않음 — 100% 읽기/보고만
-
-**팁**
-> Inspect는 항상 첫 번째 단계. 뭔가 이상하다 싶을 때도 Inspect부터.
+## Workflows in detail
 
 ---
 
-### 2. Triage — "inbox 정리해줘"
+### 1. Inspect — "What's the state of the vault right now?"
 
-**언제 쓰나**
-- `01_Capture/inbox.md`에 메모, 링크, 클립이 쌓였을 때
-- 며칠치 fleeting notes를 정리하고 싶을 때
+**When to use it**
+- Opening the vault after being away for a while
+- Before starting a big task, when you need a status check
+- When you want to ask Claude "where should I start?"
 
-**어떻게 말하면 되나**
+**How to say it**
 ```
-01_Capture inbox triage해줘.
+Inspect the vault. Give me a status report.
 ```
 ```
-이번 주 capture된 것들 triage해줘.
+Run inspect before we start anything.
 ```
 
-**Claude가 하는 것**
-- 각 항목을 카테고리로 분류:
+**What Claude does**
+- Reads `CLAUDE.md` → `permissions.md` → `index.md`, in that order
+- Maps the relevant folder structure
+- Summarizes findings in a report
+
+**What Claude doesn't do**
+- Edit anything — 100% read and report
+
+**Tip**
+> Inspect is always step one. If something feels off, start there too.
+
+---
+
+### 2. Triage — "Clean up the inbox"
+
+**When to use it**
+- Notes, links, and clips have piled up in `01_Capture/inbox.md`
+- You want to process a few days' worth of fleeting notes
+
+**How to say it**
+```
+Triage the 01_Capture inbox.
+```
+```
+Triage whatever's been captured this week.
+```
+
+**What Claude does**
+- Classifies each item:
   `daily_action` / `project_idea` / `reflection` / `career` / `technical` / `investing` / `health` / `archive`
-- wiki로 올릴 만한 인사이트 추출 제안
-- `00_System/log.md` 업데이트
+- Proposes insights worth extracting to the wiki
+- Updates `00_System/log.md`
 
-**Claude가 하지 않는 것**
-- 원본 노트 삭제 ❌
-- 원본 텍스트 재작성 ❌
+**What Claude doesn't do**
+- Delete the original notes ❌
+- Rewrite the original text ❌
 
-**팁**
-> Triage 후 Claude가 "이거 wiki에 올릴게요?" 하면, 동의하면 바로 Ingest로 이어진다.
-
----
-
-### 3. Ingest — "이 자료를 vault에 통합해줘"
-
-**언제 쓰나**
-- 논문, 아티클, 책, 유튜브 요약, 강의 노트 등 새 외부 소스를 vault에 넣을 때
-- "이거 읽었는데 vault에 녹여줘" 할 때
-
-**어떻게 말하면 되나**
-```
-이 논문 ingest해줘. [내용/파일 첨부]
-```
-```
-아래 아티클 vault에 통합해줘. 단순 요약 말고 기존 wiki랑 연결해줘.
-[내용]
-```
-
-**Claude가 하는 것**
-- 소스를 불변으로 취급 (원본 수정 없음)
-- 기존 wiki 페이지 업데이트 또는 새 페이지 생성
-- `[[wiki-links]]` 추가로 관련 개념 연결
-- `index.md` + `log.md` 업데이트
-- "이걸로 만들 수 있는 아웃풋 또는 프로젝트" 한 개 제안
-
-**단순 요약과의 차이**
-
-| 요약 | Ingest |
-|---|---|
-| "이 논문은 X를 주장한다" | "이 논문의 X 주장이 기존 `[[ai-safety]]` 페이지의 Y와 충돌한다 → 업데이트" |
-| 새 파일 하나 생성 | 기존 wiki 여러 페이지에 녹아들어감 |
-| 한 번 읽고 끝 | vault에 영구 축적됨 |
-
-**팁**
-> 소스가 길면 "핵심 섹션만 먼저 ingest하고 나머지는 source-notes에 보관해줘"라고 해도 됨.
+**Tip**
+> After triage, if Claude asks "should I put this in the wiki?" — say yes and it flows straight into Ingest.
 
 ---
 
-### 4. Synthesize — "흩어진 노트들을 하나의 전략 페이지로 만들어줘"
+### 3. Ingest — "Integrate this source into the vault"
 
-**언제 쓰나**
-- 비슷한 주제의 노트가 여러 곳에 쌓였을 때
-- "이 주제에 대해 내가 아는 걸 하나로 정리하고 싶다"할 때
-- 결정을 내리기 전에 관련 지식을 집약할 때
+**When to use it**
+- Adding a new external source — a paper, article, book, video summary, lecture notes
+- "I just read this, fold it into the vault"
 
-**어떻게 말하면 되나**
+**How to say it**
 ```
-이직 준비 관련 노트들 synthesize해서 job-search-strategy.md 만들어줘.
+Ingest this paper. [content/file attached]
 ```
 ```
-인프라 자동화 관련 노트 다 모아서 10_Wiki/30_Technical/ 아래에 합성 페이지 만들어줘.
+Integrate the article below into the vault. Don't just summarize it — connect it to the existing wiki.
+[content]
 ```
 
-**Claude가 하는 것**
-- 관련 노트들을 증거로 읽음
-- 사실(fact)과 해석(interpretation)을 명확히 분리
-- 불확실한 부분은 명시 (`TODO`, `Open Questions` 섹션)
-- 관련 페이지끼리 `[[wiki-links]]`로 연결
-- `90_Synthesis/` 또는 지정 경로에 저장
+**What Claude does**
+- Treats the source as immutable (never edits the original)
+- Updates existing wiki pages, or creates a new one
+- Adds `[[wiki-links]]` to connect related concepts
+- Updates `index.md` and `log.md`
+- Proposes one concrete output or project this source enables
 
-**Claude가 하지 않는 것**
-- 사실을 발명하거나 과장 ❌
-- 원본 노트 수정 ❌
+**How this differs from summarizing**
 
-**팁**
-> 페이지 이름과 저장 위치를 미리 제안해줘도 되고, Claude에게 맡겨도 됨.
-> 예: "어디에 저장하면 좋을지도 제안해줘"
+| Summary | Ingest |
+| --- | --- |
+| "This paper argues X" | "This paper's claim X conflicts with Y on the existing `[[ai-safety]]` page → updated" |
+| Produces one standalone file | Gets folded into several existing wiki pages |
+| Read once and done | Accumulates permanently in the vault |
+
+**Tip**
+> For a long source: "just ingest the key sections first and keep the rest in source-notes" works fine.
 
 ---
 
-### 5. Reflection Extraction — "내 회고에서 패턴 뽑아줘"
+### 4. Synthesize — "Turn these scattered notes into one strategy page"
 
-**언제 쓰나**
-- `03_Reflection/`에 에세이, 일기, 회고가 쌓였을 때
-- "내가 반복적으로 하는 생각이나 패턴이 뭔지 보고 싶다"할 때
-- 분기별 자기 점검을 할 때
+**When to use it**
+- Related notes have piled up in several places
+- You want everything you know about a topic in one place
+- You're gathering related knowledge before a decision
 
-**어떻게 말하면 되나**
+**How to say it**
 ```
-03_Reflection 읽고, 반복 패턴 추출해서 recurring-themes.md 업데이트해줘.
+Synthesize my job-search notes into job-search-strategy.md.
 ```
 ```
-최근 회고에서 내 의사결정 패턴 추출해줘. decision-patterns.md에 추가해줘.
+Pull together everything on infra automation and build a synthesis page under 10_Wiki/30_Technical/.
 ```
 
-**Claude가 저장하는 위치**
+**What Claude does**
+- Reads the related notes as evidence
+- Clearly separates fact from interpretation
+- Flags uncertainty explicitly (`TODO`, `Open Questions` sections)
+- Cross-links related pages with `[[wiki-links]]`
+- Saves under `90_Synthesis/` or wherever you specify
+
+**What Claude doesn't do**
+- Invent or overstate facts ❌
+- Edit the original notes ❌
+
+**Tip**
+> You can suggest a page name and location up front, or leave it to Claude — e.g. "suggest where this should live too."
+
+---
+
+### 5. Reflection Extraction — "Pull the patterns out of my reflections"
+
+**When to use it**
+- Essays, journal entries, and reflections have piled up in `03_Reflection/`
+- You want to see what you keep thinking or doing on repeat
+- Quarterly self check-in
+
+**How to say it**
+```
+Read 03_Reflection, extract recurring patterns, and update recurring-themes.md.
+```
+```
+Pull my decision-making patterns from recent reflections. Add them to decision-patterns.md.
+```
+
+**Where Claude writes**
 - `10_Wiki/10_Self/recurring-themes.md`
 - `10_Wiki/10_Self/decision-patterns.md`
 - `10_Wiki/10_Self/founder-identity.md`
 - `10_Wiki/10_Self/emotional-cycles.md`
 - `10_Wiki/10_Self/motivation-map.md`
 
-**Claude가 절대 하지 않는 것**
-- `03_Reflection/` 원본 편집 ❌
-- 과도한 심리 해석 ❌ (보이는 패턴만 조심스럽게 추출)
+**What Claude never does**
+- Edit the originals in `03_Reflection/` ❌
+- Overpsychologize ❌ (extract only visible patterns, carefully)
 
-**팁**
-> "과도하게 해석하지 말고, 반복적으로 나오는 단어/테마/상황만 뽑아줘"라고 하면 더 절제된 결과가 나옴.
+**Tip**
+> "Don't overinterpret — just pull out words/themes/situations that actually repeat" gets you a more restrained result.
 
 ---
 
-### 6. Project Update — "프로젝트 현황 업데이트해줘"
+### 6. Project Update — "Update project status"
 
-**언제 쓰나**
-- `20_Projects/` 안의 프로젝트 진행 상황을 정리할 때
-- 작업 후 tasks, decisions, architecture 문서를 최신화할 때
-- 다음 할 일을 정리하고 싶을 때
+**When to use it**
+- Summarizing progress on something in `20_Projects/`
+- Refreshing tasks, decisions, and architecture docs after a work session
+- Getting your next steps organized
 
-**어떻게 말하면 되나**
+**How to say it**
 ```
-[프로젝트명] 프로젝트 업데이트해줘. tasks.md랑 decisions.md 최신화하고 다음 할 일 정리해줘.
+Update the [project name] project. Refresh tasks.md and decisions.md, and lay out next steps.
 ```
 ```
-[프로젝트명] 현황 리포트해줘. 오픈 이슈랑 리스크도 같이.
+Give me a status report on [project name] — open issues and risks too.
 ```
 
-**Claude가 편집하는 파일들**
+**Files Claude edits**
 - `project-brief.md`
 - `architecture.md`
 - `tasks.md`
 - `decisions.md`
 - `README.md`
-- `wiki/`, `output/` (프로젝트 하위)
+- `wiki/`, `output/` (under the project)
 
-**Claude가 하지 않는 것**
-- `raw-notes/`, `experiments/` 폴더 삭제 ❌
-- 의사결정 로그(decision log) 삭제 ❌
+**What Claude doesn't do**
+- Delete `raw-notes/` or `experiments/` ❌
+- Delete the decision log ❌
 
-**Claude가 리포트하는 것**
-- 현재 상태 요약
-- 다음 태스크 목록
-- 미결 질문 (Open Questions)
-- 리스크
-- 변경된 파일 목록
-
----
-
-### 7. Wiki Lint — "Vault 품질 점검해줘"
-
-**언제 쓰나**
-- 주간 또는 월간 정기 점검 시
-- "vault가 너무 복잡해진 것 같다"할 때
-- 오래된 내용을 정리하고 싶을 때
-
-**어떻게 말하면 되나**
-```
-10_Wiki 전체 lint해줘. 고아 노트, 중복, 오래된 내용 찾아서 리포트해줘.
-```
-```
-이번 달 wiki lint 해줘. 편집은 계획 먼저 보여줘.
-```
-
-**Claude가 찾는 것들**
-- **고아 노트**: 아무데도 링크 안 된 페이지
-- **중복**: 내용이 겹치는 페이지들
-- **모순**: 서로 충돌하는 주장
-- **오래된 클레임**: 오래됐거나 시효가 지난 내용
-- **누락된 메타데이터**: frontmatter 불완전한 페이지
-- **독립 페이지 후보**: 다른 페이지에 묻혀 있는 중요 개념
-- **프로젝트/아웃풋 후보**: 발전시킬 만한 노트
-
-**중요: 반드시 계획 먼저**
-> Claude는 편집 전에 반드시 변경 계획을 먼저 제안한다.
-> 승인 후에만 실제 편집 진행.
-
-**팁**
-> "편집은 하지 말고 리포트만 해줘"라고 하면 안전하게 탐색만 할 수 있음.
+**What Claude reports**
+- Current status summary
+- Next task list
+- Open questions
+- Risks
+- List of files changed
 
 ---
 
-### 8. Answer a Query — "내 vault 기준으로 이거 설명해줘"
+### 7. Wiki Lint — "Check the vault's quality"
 
-**언제 쓰나**
-- Vault에 축적된 내 지식을 바탕으로 답변을 원할 때
-- 결정을 내리기 전 내 vault의 관련 내용을 종합해서 보고 싶을 때
-- "내가 이 주제에 대해 어떻게 생각하고 있었지?"를 확인할 때
+**When to use it**
+- Regular weekly or monthly check-in
+- When the vault feels like it's gotten too tangled
+- Cleaning out stale content
 
-**어떻게 말하면 되나**
+**How to say it**
 ```
-내 vault 기준으로, 지금 A안이랑 B안 중 어떤 쪽이 나한테 더 맞아?
+Lint all of 10_Wiki. Find orphan notes, duplicates, and stale content, and report back.
 ```
 ```
-내가 지금까지 investing에 대해 vault에 정리한 거 종합해서 설명해줘.
+Run this month's wiki lint. Show me the plan before you edit anything.
 ```
 
-**Claude가 하는 것**
-1. `index.md` 먼저 읽기
-2. 관련 wiki 페이지 검색
-3. 합성해서 답변
-4. 답변이 가치 있으면 → 새 wiki 페이지로 저장 제안
+**What Claude looks for**
+- **Orphan notes**: pages nothing links to
+- **Duplicates**: pages that overlap in content
+- **Contradictions**: claims that conflict with each other
+- **Stale claims**: content that's old or has been superseded
+- **Missing metadata**: pages with incomplete frontmatter
+- **Standalone-page candidates**: important concepts buried inside other pages
+- **Project/output candidates**: notes worth developing further
 
-**팁**
-> "답변을 wiki 페이지로 저장해줘"라고 하면 바로 Synthesize로 이어짐.
-> 질문 자체가 좋은 wiki 페이지 제목이 되기도 함.
+**Important: plan first, always**
+> Claude always proposes a change plan before editing.
+> Actual edits happen only after you approve it.
+
+**Tip**
+> "Just report, don't edit" gets you a safe, read-only pass.
 
 ---
 
-## 워크플로우 조합 패턴
+### 8. Answer a Query — "Explain this using my vault"
 
-실제로 자주 쓰게 되는 흐름:
+**When to use it**
+- You want an answer grounded in the knowledge you've accumulated
+- You want a synthesis of your vault's relevant content before making a decision
+- Checking "what did I already think about this?"
 
-**📥 새 자료 처리 흐름**
+**How to say it**
 ```
-Inspect → Triage (inbox 정리) → Ingest (좋은 소스) → Synthesize (관련 노트 합치기)
+Based on my vault, which fits me better right now — option A or option B?
 ```
-
-**🗓 주간 루틴**
 ```
-Inspect → Triage → Project Update → Wiki Lint (간략히)
-```
-
-**🔭 월간 점검**
-```
-Inspect → Wiki Lint (전체) → Reflection Extraction → Synthesize (분기 전략 페이지)
+Pull together everything I've written in the vault about investing and explain it to me.
 ```
 
-**❓ 결정이 필요할 때**
-```
-Answer a Query → Synthesize (결과를 페이지로 저장) → Project Update (결정 반영)
-```
+**What Claude does**
+1. Reads `index.md` first
+2. Searches related wiki pages
+3. Synthesizes an answer
+4. If the answer is worth keeping → proposes saving it as a new wiki page
+
+**Tip**
+> "Save that answer as a wiki page" flows straight into Synthesize.
+> The question itself often makes a good page title.
 
 ---
 
-## 자주 쓰는 프롬프트 모음
+## Workflow combinations
 
+Flows you'll actually use in practice:
+
+**📥 New material pipeline**
 ```
-# 빠른 시작
-Vault inspect해줘.
+Inspect → Triage (clean the inbox) → Ingest (good sources) → Synthesize (merge related notes)
+```
 
-# 정기 triage
-01_Capture inbox triage해줘. 분류 후 wiki 추출 후보도 알려줘.
+**🗓 Weekly routine**
+```
+Inspect → Triage → Project Update → Wiki Lint (light pass)
+```
 
-# 자료 통합
-이 내용 ingest해줘 → [내용]
+**🔭 Monthly check-in**
+```
+Inspect → Wiki Lint (full) → Reflection Extraction → Synthesize (quarterly strategy page)
+```
 
-# 주제 합성
-[주제] 관련 노트 synthesize해서 wiki 페이지 만들어줘. 저장 위치도 제안해줘.
-
-# 회고 패턴 추출
-03_Reflection에서 반복 패턴 조심스럽게 추출해줘. 과잉 해석 없이.
-
-# 프로젝트 업데이트
-[프로젝트명] project update해줘. 다음 할 일이랑 오픈 이슈 정리해줘.
-
-# Vault 정리
-10_Wiki lint해줘. 편집 전에 계획 먼저 보여줘.
-
-# 지식 질의
-내 vault 기준으로 [질문]. 답이 좋으면 wiki에 저장해줘.
+**❓ Making a decision**
+```
+Answer a Query → Synthesize (save the result as a page) → Project Update (reflect the decision)
 ```
 
 ---
 
-## 권한 빠른 참조
+## Prompt cheat sheet
 
-| 폴더 | Claude 권한 | 의미 |
-|---|---|---|
-| `10_Wiki/` | **소유** | 자유롭게 생성·편집·리팩토링 |
-| `80_Output/` | **소유** | 공개 아티팩트 관리 |
-| `00_System/index.md`, `log.md` | **소유** | 인덱스·로그 유지 |
-| `20_Projects/` | **협력** | 설계·태스크 편집 가능, 실험 로그 삭제 불가 |
-| `30_Career/` | **협력** | 성취 발명 금지 |
-| `02_Daily/`, `03_Reflection/` | **읽기 전용** | 요약만, 재작성 절대 불가 |
-| `01_Capture/fleeting-thoughts/` | **읽기 전용** | 분류·추출만 |
-| `40_Research/`, `50_Assets/` | **불변** | 건드리지 않음 |
-| `.obsidian/`, `.git/` | **접근 금지** | 절대 편집 없음 |
+```
+# Quick start
+Inspect the vault.
+
+# Regular triage
+Triage the 01_Capture inbox. Flag anything worth extracting to the wiki.
+
+# Integrate a source
+Ingest this → [content]
+
+# Synthesize a topic
+Synthesize the notes on [topic] into a wiki page. Suggest where it should live.
+
+# Extract reflection patterns
+Carefully extract recurring patterns from 03_Reflection. No overinterpreting.
+
+# Project update
+Update [project name]. Lay out next steps and open issues.
+
+# Vault cleanup
+Lint 10_Wiki. Show me the plan before editing anything.
+
+# Knowledge query
+Based on my vault, [question]. If the answer's good, save it to the wiki.
+```
 
 ---
 
-*이 문서는 운영자가 직접 유지한다. AI는 이 파일을 수정하지 않는다.*
-*자기 상황에 맞게 예시 문장과 폴더 이름을 고쳐 쓰는 것이 정상이다.*
+## Permissions quick reference
+
+| Folder | Claude's access | Meaning |
+| --- | --- | --- |
+| `10_Wiki/` | **Owned** | Free to create, edit, refactor |
+| `80_Output/` | **Owned** | Manages public artifacts |
+| `00_System/index.md`, `log.md` | **Owned** | Keeps the index and log current |
+| `20_Projects/` | **Collaborative** | Can edit design/tasks, can't delete experiment logs |
+| `30_Career/` | **Collaborative** | Never fabricates achievements |
+| `02_Daily/`, `03_Reflection/` | **Read-only** | Summarize only, never rewrite |
+| `01_Capture/fleeting-thoughts/` | **Read-only** | Classify and extract only |
+| `40_Research/`, `50_Assets/` | **Immutable** | Never touched |
+| `.obsidian/`, `.git/` | **No access** | Never edited, period |
+
+---
+
+*This document is maintained directly by the operator. The AI does not edit this file.*
+*Feel free to reword the example prompts and folder names to fit your own life.*

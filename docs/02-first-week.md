@@ -1,141 +1,153 @@
-# 02. 첫 2주 — 빈 vault 앞에서 뭘 해야 하나
+# 02. The First Two Weeks — What to Do in Front of an Empty Vault
 
-**대부분 여기서 죽는다.** 구조는 멋진데 채울 게 없어서, 3일 쓰고 안 연다.
+> 🇰🇷 한국어 버전: [02-first-week.ko.md](02-first-week.ko.md)
 
-이 문서의 목적 하나: **2주 안에 "AI가 내 노트에서 뭔가를 뽑아내는" 경험을 한 번 하게 만드는 것.**
-그 경험을 하기 전까지 이 시스템은 그냥 예쁜 빈 폴더다.
+**Most people die right here.** The structure looks great, but there's nothing to fill it with,
+so they use it for three days and stop opening it.
 
----
-
-## 큰 원칙 세 개
-
-**1. 위키를 먼저 만들려고 하지 마라.**
-`10_Wiki/`는 AI가 채우는 곳이다. 당신이 채우는 건 `02_Daily/`와 `01_Capture/`뿐이다.
-원재료가 없으면 합성할 것도 없다.
-
-**2. 잘 쓰려고 하지 마라.**
-일기는 문장이 안 돼도 된다. 오타 나도 된다. 세 줄이어도 된다.
-`03_Reflection/`과 `02_Daily/`는 **Human-Owned**라서 AI가 절대 고쳐 쓰지 않는다 — 그러라고 만든 규칙이다.
-
-**3. 폴더를 늘리지 마라.**
-2주차에 폴더를 새로 만들고 싶어질 것이다. 참아라. 노트 30개가 쌓인 뒤에 구조를 논해도 늦지 않다.
+This doc has one job: **get you to experience "the AI actually pulls something out of my notes"**
+at least once within two weeks. Until you've had that experience, this system is just a
+good-looking empty folder.
 
 ---
 
-## Day 0 — 세팅한 날 (20분)
+## Three big rules
 
-1. 예시 노트를 **읽는다.** 지우지 말고 읽어라. 어떤 밀도로 쓰는지 감을 잡는 게 목적이다.
-   - `02_Daily/days/example-2026-03-14.md` — 이 정도로 대충 써도 된다
-   - `10_Wiki/10_Self/example-recurring-themes.md` — 2주 뒤 AI가 만들어줄 결과물
-   - `10_Wiki/90_Synthesis/llm-wiki-operating-model.md` — 왜 이런 구조인지
+**1. Don't try to build the wiki first.**
+`10_Wiki/` is where the AI writes. The only things you fill in are `02_Daily/` and `01_Capture/`.
+No raw material, nothing to synthesize.
 
-2. AI에게 한마디:
+**2. Don't try to write well.**
+A diary entry doesn't need to be a full sentence. Typos are fine. Three lines are fine.
+`03_Reflection/` and `02_Daily/` are **Human-Owned** — the AI never rewrites them. That's the
+rule, and it's there on purpose.
+
+**3. Don't add more folders.**
+By week two you'll want to create new folders. Resist it. There's no rush to argue about
+structure before you've got 30 notes piled up.
+
+---
+
+## Day 0 — the day you set up (20 min)
+
+1. **Read** the example notes. Don't delete them yet — read them. The point is to get a feel for
+   how dense the writing should be.
+   - `02_Daily/days/example-2026-03-14.md` — this level of "barely trying" is fine
+   - `10_Wiki/10_Self/example-recurring-themes.md` — what the AI will produce for you in two weeks
+   - `10_Wiki/90_Synthesis/llm-wiki-operating-model.md` — why the structure looks like this
+
+2. Tell the AI one thing:
    ```
-   Vault inspect해줘.
+   Inspect the vault.
    ```
 
-3. 오늘 일기를 쓴다. `02_Daily/days/2026-XX-XX.md`. 세 줄이면 충분하다.
+3. Write today's diary entry. `02_Daily/days/2026-XX-XX.md`. Three lines is plenty.
 
-## Day 1–7 — 원재료만 쌓는다
+## Day 1–7 — just pile up raw material
 
-**매일 (3분)**
+**Every day (3 min)**
 
-일기 하나. 아래 세 줄만 채워도 된다.
-
-```
-🎯 오늘 한 걸음:
-💡 배운 것 / 떠오른 생각:
-📌 캡처 / 내일 할 일:
-```
-
-**떠오를 때마다 (10초)**
-
-`01_Capture/inbox/`에 파일 하나 만들고 한 줄 던진다. 정리하지 않는다.
-읽던 아티클은 Web Clipper로 `01_Capture/web-clips/`에 던진다.
-
-**이번 주에 절대 하지 말 것**
-
-- 위키 페이지를 손으로 만들기
-- 폴더 구조 바꾸기
-- 태그 체계 설계하기
-
-## Day 7 — 첫 번째 마법 (10분)
-
-일기가 5개쯤 쌓였으면, 처음으로 AI에게 일을 시킨다.
+One diary entry. Filling in these three lines is enough.
 
 ```
-이번 주 daily rollup 해줘. 실제로 진전된 것과 가짜 진척을 구분해줘.
+🎯 One step forward today:
+💡 Something learned / a thought that came up:
+📌 Capture / tomorrow's to-do:
+```
+
+**Whenever something comes to mind (10 sec)**
+
+Make a file in `01_Capture/inbox/` and drop one line in it. Don't organize it.
+Send articles you're reading to `01_Capture/web-clips/` with the Web Clipper.
+
+**Never do this in week one**
+
+- Hand-build wiki pages
+- Change the folder structure
+- Design a tagging system
+
+## Day 7 — the first bit of magic (10 min)
+
+Once you've got about 5 diary entries, give the AI its first real job.
+
+```
+Do this week's daily rollup. Separate what actually moved forward from what just looks like
+progress.
 ```
 
 ```
-01_Capture triage해줘. 분류하고, wiki에 올릴 만한 게 있으면 알려줘.
+Triage the inbox. Sort it, and flag anything worth promoting to the wiki.
 ```
 
-**여기서 뭔가 느껴지면 이 시스템은 성공한 것이다.** 안 느껴지면 원재료가 아직 부족한 거다 —
-일주일 더 쌓고 다시 해라.
+**If you feel something here, the system worked.** If you don't, you just don't have enough raw
+material yet — pile up another week and try again.
 
-## Day 8–14 — 첫 위키 페이지
+## Day 8–14 — your first wiki page
 
-**자료를 하나 넣어본다**
+**Feed it one piece of material**
 
-읽은 아티클이나 논문 하나를 골라서:
-
-```
-이거 ingest해줘: [링크 또는 내용]
-단순 요약 말고, 기존 위키랑 연결해줘.
-```
-
-첫 ingest는 연결할 기존 페이지가 없어서 밋밋할 수 있다. 정상이다.
-**세 번째 ingest부터** "아, 이게 저기랑 연결되네"가 나오기 시작한다.
-
-**질문을 던져본다**
+Pick one article or paper you've read:
 
 ```
-내 vault 기준으로, 이번 주에 내가 반복해서 막힌 지점이 뭐야?
-답이 쓸모 있으면 위키 페이지로 저장해줘.
+Ingest this: [link or content]
+Don't just summarize it — connect it to the existing wiki.
 ```
 
-이게 이 시스템의 진짜 사용법이다 — **질문의 답이 다시 자산이 된다.**
+The first ingest can feel flat since there's nothing existing to connect it to. That's normal.
+**By the third ingest**, you start getting "oh, this connects to that" moments.
 
-## Day 14 — 첫 점검
+**Ask it a question**
 
 ```
-10_Wiki lint해줘. 편집하지 말고 리포트만.
+Based on my vault, what have I gotten stuck on repeatedly this week?
+If the answer is useful, save it as a wiki page.
 ```
 
-2주차의 lint 결과는 대개 "페이지가 너무 적다"다. 그것도 정보다.
+This is the real use of this system — **the answer to a question becomes an asset in its own
+right.**
+
+## Day 14 — the first checkup
+
+```
+Lint 10_Wiki. Report only, don't edit.
+```
+
+At two weeks, the lint result is usually "you don't have enough pages yet." That's information
+too.
 
 ---
 
-## 2주 뒤에 오는 것들
+## What comes after week two
 
-| 시점 | 하는 일 | 명령 |
+| When | What you do | Prompt |
 |---|---|---|
-| 매주 일요일 | 주간 롤업 | `이번 주 rollup 해줘` |
-| 2주에 한 번 | 캡처 정리 | `01_Capture triage해줘` |
-| 월말 | 회고 패턴 추출 | `03_Reflection에서 반복 패턴 추출해줘` |
-| 월말 | 위키 점검 | `10_Wiki lint해줘. 계획 먼저.` |
-| 아무 때나 | 자료 통합 | `이거 ingest해줘: ...` |
+| Every Sunday | Weekly rollup | `Do this week's rollup` |
+| Every two weeks | Clean up the inbox | `Triage the inbox` |
+| End of month | Extract reflection patterns | `Extract recurring patterns from 03_Reflection` |
+| End of month | Wiki checkup | `Lint 10_Wiki. Plan first.` |
+| Anytime | Integrate material | `Ingest this: ...` |
 
 ---
 
-## 흔한 함정
+## Common traps
 
-**"뭘 써야 할지 모르겠다"**
-→ 오늘 짜증났던 일을 쓴다. 짜증은 패턴을 만든다. 실제로 `10_Self/` 페이지의 재료 대부분이 여기서 나온다.
+**"I don't know what to write."**
+→ Write about whatever annoyed you today. Annoyance produces patterns. In practice, most of the
+material for `10_Self/` pages comes from exactly this.
 
-**"AI가 내 일기를 이상하게 요약한다"**
-→ `CLAUDE.md`의 행동 규칙에 한 줄 추가하면 된다. 이 파일은 고쳐 쓰라고 있는 것이다.
-   예: `- 감정에 대한 해석은 하지 말고, 사실과 반복 빈도만 보고할 것.`
+**"The AI summarizes my diary in a weird way."**
+→ Add a line to the behavioral rules in `CLAUDE.md`. That file exists to be rewritten.
+   Example: `- Don't interpret emotions — just report facts and how often they recur.`
 
-**"위키가 안 쌓인다"**
-→ ingest를 안 해서다. 위키는 일기만으로는 거의 안 자란다. 외부 자료가 들어와야 자란다.
+**"The wiki isn't growing."**
+→ You're not ingesting anything. The wiki barely grows from diary entries alone. It needs
+outside material coming in.
 
-**"폴더가 너무 많다"**
-→ 안 쓰는 폴더는 지워라. `50_Investing/`이 평생 빌 것 같으면 지금 지워도 된다.
-   [04. 커스터마이즈](04-customize.md) 참고.
+**"There are too many folders."**
+→ Delete the ones you don't use. If `50_Investing/` looks like it'll stay empty forever, delete
+it now. See [04. Customize](04-customize.md).
 
-**"예시 노트가 거슬린다"**
-→ 다 읽었으면 지운다: `find . -name 'example-*.md' -delete`
+**"The example notes are annoying me."**
+→ Once you've read them, delete them: `find . -name 'example-*.md' -delete`
 
-다음 → **[03. 워크플로우](03-workflows.md)**
+Next → **[03. Workflows](03-workflows.md)**

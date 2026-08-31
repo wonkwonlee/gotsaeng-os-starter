@@ -1,220 +1,234 @@
-# 00. 아무것도 없는 상태에서 시작하기
+# 00. Starting from Absolute Zero
 
-**대상:** 터미널을 열어본 적 없고, git이 뭔지 모르고, 개발 환경 같은 걸 깔아본 적 없는 사람.
+> 🇰🇷 한국어 버전: [00-zero-to-ready.ko.md](00-zero-to-ready.ko.md)
 
-이 문서만 따라 하면 됩니다. **명령어를 한 줄도 치지 않습니다.**
-필요한 건 컴퓨터, 인터넷, 그리고 40분입니다.
+**Who this is for:** you've never opened a terminal, don't know what git is, and have never
+installed anything resembling a dev environment.
 
-> 터미널이 익숙하고 git을 쓴다면 이 문서를 건너뛰고 → **[01. 설치](01-setup-obsidian.md)** 로 가세요.
+Just follow this doc. **You won't type a single command.**
+All you need is a computer, an internet connection, and 40 minutes.
+
+> Comfortable with a terminal and git? Skip this doc → go to **[01. Setup](01-setup-obsidian.md)**.
 >
-> **"AI가 알아서 해주는 지름길"은 없나요?** 있습니다. 다만 AI가 내 파일을 다루려면
-> Claude 데스크톱 앱이 먼저 깔려 있어야 합니다 — 닭과 달걀입니다.
-> 그러니 **1 · 2 · 6단계만 먼저 하고**, 3~5단계는 AI에게 맡기세요. 아래 [지름길](#지름길-나머지를-ai에게-맡기기) 참고.
+> **Is there an "AI does it all for me" shortcut?** Yes. But for the AI to work on your files, the
+> Claude desktop app has to be installed first — chicken and egg.
+> So **do Steps 1, 2, and 6 first**, then hand Steps 3–5 to the AI. See the
+> [shortcut](#shortcut-hand-the-rest-to-an-ai) below.
 
 ---
 
-## 준비물 체크리스트
+## Checklist — what you need
 
-시작 전에 무엇이 필요하고 얼마가 드는지부터.
+Before you start, here's everything you need and what it costs.
 
-| | 무엇 | 비용 | 필수? |
+| | What | Cost | Required? |
 |---|---|---|---|
-| 1 | **Obsidian** — 노트를 쓰고 보는 앱 | 개인 사용 무료 | 필수 |
-| 2 | **Claude 유료 구독** — Pro 이상 | 유료 (Pro 기준 월 $20대) | 필수 |
-| 3 | **Claude 데스크톱 앱** — AI가 폴더를 다루는 창구 | 앱 자체는 무료 | 필수 |
-| 4 | (Windows만) **Git for Windows** | 무료 | Windows 필수 |
-| 5 | Obsidian 플러그인 3개 | 무료 | 권장 |
-| 6 | 동기화 (Obsidian Sync / iCloud / Dropbox) | 선택 | 선택 |
+| 1 | **Obsidian** — the app you write and read notes in | Free for personal use | Required |
+| 2 | **Claude paid subscription** — Pro or higher | Paid (~$20/mo for Pro) | Required |
+| 3 | **Claude desktop app** — where the AI works on your folder | The app itself is free | Required |
+| 4 | (Windows only) **Git for Windows** | Free | Required on Windows |
+| 5 | 3 Obsidian plugins | Free | Recommended |
+| 6 | Sync (Obsidian Sync / iCloud / Dropbox) | Optional | Optional |
 
-> ⚠️ **Claude 무료 플랜으로는 안 됩니다.** AI가 내 폴더의 파일을 직접 읽고 고치는 기능(Claude Code)은
-> Pro / Max / Team / Enterprise 구독에만 포함됩니다. 이게 이 시스템의 전부라서, 무료 플랜으로는
-> 폴더 구조만 남고 아무 일도 일어나지 않습니다.
+> ⚠️ **The free Claude plan won't work.** The feature that lets the AI read and edit files in your
+> folder directly (Claude Code) is only included in Pro / Max / Team / Enterprise subscriptions.
+> That feature is this entire system, so on the free plan you'd end up with an empty folder
+> structure and nothing actually happening.
 >
-> 설치를 시작하기 전에 **여기부터 결정**하세요. 뒤에 가서 알면 시간이 아깝습니다.
+> **Decide this before you install anything.** Finding out later just wastes your time.
 
-설치할 것도 없고 결제도 없이 감만 먼저 보고 싶다면, [06. FAQ](06-faq.md)와
-[02. 첫 2주](02-first-week.md)를 먼저 읽어보세요. 이 시스템이 뭘 해주는지 그림이 그려집니다.
-
----
-
-## 1단계. Claude 계정 만들고 구독하기 (10분)
-
-1. <https://claude.ai> 접속 → 계정 생성 (Google 계정으로 가입 가능)
-2. 좌측 하단 프로필 → **Settings → Plans** (또는 <https://claude.com/pricing>)
-3. **Pro** 이상을 선택해 결제
-
-가장 저렴한 유료 플랜(Pro)이면 개인 노트 정리에는 충분합니다.
-많이 쓰다 한도에 걸리면 그때 올리면 됩니다.
+If you'd rather get a feel for this without installing or paying for anything yet, read
+[06. FAQ](06-faq.md) and [02. The first two weeks](02-first-week.md) first. They'll give you a
+picture of what this system actually does.
 
 ---
 
-## 2단계. Obsidian 설치 (5분)
+## Step 1. Create a Claude account and subscribe (10 min)
 
-<https://obsidian.md> → **Download** 버튼 → 자기 운영체제용 파일이 받아집니다.
+1. Go to <https://claude.ai> → create an account (you can sign up with a Google account)
+2. Bottom-left profile → **Settings → Plans** (or <https://claude.com/pricing>)
+3. Choose **Pro** or higher and pay
+
+The cheapest paid plan (Pro) is plenty for organizing personal notes.
+If you use it heavily and hit a limit, upgrade then.
+
+---
+
+## Step 2. Install Obsidian (5 min)
+
+<https://obsidian.md> → **Download** button → you'll get the installer for your OS.
 
 **macOS**
-받은 `.dmg` 파일을 두 번 클릭 → 창이 뜨면 **Obsidian 아이콘을 Applications 폴더로 드래그**.
-처음 실행할 때 "인터넷에서 다운로드한 앱입니다" 경고가 나오면 **열기**를 누릅니다.
+Double-click the downloaded `.dmg` file → when the window opens, **drag the Obsidian icon into the
+Applications folder**. The first time you launch it, if you see a warning about an app downloaded
+from the internet, click **Open**.
 
 **Windows**
-받은 `.exe` 파일을 두 번 클릭 → 다음 → 다음 → 설치.
-"Windows에서 PC를 보호했습니다" 화면이 나오면 **추가 정보 → 실행**.
+Double-click the downloaded `.exe` file → Next → Next → Install.
+If you see "Windows protected your PC," click **More info → Run anyway**.
 
-일단 설치만 하고 닫아두세요. 아직 열 폴더가 없습니다.
+Just install it and close it for now — you don't have a folder to open yet.
 
-> Obsidian은 **폴더 하나를 통째로 노트장으로 여는 앱**입니다. 서버도 계정도 없습니다.
-> 당신 컴퓨터의 파일이고, 앱을 지워도 파일은 남습니다. 이게 이 시스템의 전제입니다.
-
----
-
-## 3단계. 스타터 킷 내려받기 (5분)
-
-git 없이, 브라우저만으로 받습니다.
-
-1. <https://github.com/wonkwonlee/gotsaeng-os-starter> 접속
-2. 초록색 **Code** 버튼 클릭 → **Download ZIP**
-3. 받은 압축 파일을 풀기
-   - macOS: 두 번 클릭하면 같은 위치에 폴더가 생깁니다
-   - Windows: 우클릭 → **압축 풀기**
-
-`gotsaeng-os-starter-main` 같은 폴더가 생깁니다. 그 안에 **`vault`** 폴더가 있습니다.
-**이 `vault` 폴더 하나가 당신의 노트장이 됩니다.**
-
-4. `vault` 폴더를 원하는 곳으로 **옮기고 이름을 바꿉니다.**
-   - 추천 위치: `문서(Documents)` 폴더
-   - 추천 이름: `내-노트장`, `my-vault`, 아무거나
-
-> **폴더째로 옮기세요.** 폴더를 열어서 안의 파일들을 선택해 복사하면 안 됩니다 —
-> `.claude`처럼 점(`.`)으로 시작하는 숨김 폴더가 빠지고, 그러면 워크플로우가 동작하지 않습니다.
-> 폴더 아이콘 자체를 드래그하면 안에 있는 게 전부 따라옵니다.
-
-압축을 푼 나머지 폴더(`docs`, `notion` 등이 든 원본)는 지우지 말고 두세요. 설명서가 들어 있습니다.
+> Obsidian is **an app that opens a single folder as a whole notebook.** No server, no account.
+> It's files on your own computer, and they stay there even if you delete the app. That's the
+> premise this whole system rests on.
 
 ---
 
-## 4단계. Obsidian에서 노트장 열기 (2분)
+## Step 3. Download the starter kit (5 min)
 
-1. Obsidian 실행
-2. **Open folder as vault** 클릭
-3. 3단계에서 옮긴 폴더 선택
-4. "Trust author and enable plugins?" 같은 창이 뜨면 → **Trust author and enable plugins**
+No git needed — just your browser.
 
-왼쪽에 `00_System`, `01_Capture`, `02_Daily` … 폴더들이 보이면 성공입니다.
+1. Go to <https://github.com/wonkwonlee/gotsaeng-os-starter>
+2. Click the green **Code** button → **Download ZIP**
+3. Unzip the downloaded file
+   - macOS: double-click it and a folder appears in the same location
+   - Windows: right-click → **Extract All**
 
-**바로 열어볼 것 하나:** `10_Wiki/90_Synthesis/llm-wiki-operating-model.md`
-이 시스템이 왜 이렇게 생겼는지 설명하는 문서이자, 잘 쓰인 노트의 표본입니다.
+You'll get a folder like `gotsaeng-os-starter-main`. Inside it is a **`vault`** folder.
+**That one `vault` folder is your notebook.**
 
----
+4. **Move it somewhere and rename it.**
+   - Suggested location: your `Documents` folder
+   - Suggested name: `my-vault`, `my-notes`, whatever you like
 
-## 5단계. (Windows만) Git for Windows 설치 (5분)
+> **Move the whole folder.** Don't open it, select the files inside, and copy those —
+> that skips hidden folders like `.claude` (anything starting with a dot), and without it the
+> workflows won't work. Drag the folder icon itself so everything inside comes with it.
 
-Windows에서 Claude가 로컬 폴더를 다루려면 Git이 깔려 있어야 합니다.
-**Mac 사용자는 이 단계를 건너뛰세요** — 대부분 이미 들어 있습니다.
-
-<https://git-scm.com/downloads/win> → 받은 파일 실행 → **전부 기본값으로 다음** → 설치.
-
-무슨 프로그램인지 몰라도 됩니다. 깔아두기만 하면 됩니다.
-
----
-
-## 6단계. Claude 데스크톱 앱 설치하고 폴더 연결하기 (10분)
-
-여기가 핵심입니다.
-
-1. <https://claude.ai/download> 에서 데스크톱 앱을 받아 설치합니다
-   (2단계와 같은 방식 — macOS는 Applications로 드래그, Windows는 실행 후 다음)
-2. 앱을 실행하고 1단계에서 만든 계정으로 **로그인**
-3. 상단 가운데의 **Code** 탭을 클릭
-   - 여기서 "업그레이드하세요" 창이 뜨면 → 아직 유료 구독이 안 된 것입니다. 1단계로 돌아가세요
-4. 환경 선택에서 **Local** 선택
-5. **Select folder** → 4단계에서 연 노트장 폴더 선택
-6. 모델은 기본값 그대로 두면 됩니다
-
-> 데스크톱 앱에는 Claude Code가 이미 들어 있습니다.
-> **Node.js도, 별도의 CLI 설치도 필요 없습니다.**
+Keep the rest of the unzipped folder around (the original, with `docs`, `notion`, etc. in it) —
+don't delete it. That's where the documentation lives.
 
 ---
 
-## 지름길 — 나머지를 AI에게 맡기기
+## Step 4. Open the vault in Obsidian (2 min)
 
-6단계까지 끝났다면(= Claude 데스크톱 앱에서 폴더를 하나 열 수 있는 상태), 3~5단계를
-직접 하지 않고 AI에게 시켜도 됩니다. 입력창에 아래를 붙여넣으세요.
+1. Launch Obsidian
+2. Click **Open folder as vault**
+3. Select the folder you moved in Step 3
+4. If a "Trust author and enable plugins?" dialog appears → **Trust author and enable plugins**
+
+If you see `00_System`, `01_Capture`, `02_Daily`, … folders on the left, you're set.
+
+**One thing worth opening right away:** `10_Wiki/90_Synthesis/llm-wiki-operating-model.md`.
+It explains why the system is shaped this way, and doubles as a sample of a well-written note.
+
+---
+
+## Step 5. (Windows only) Install Git for Windows (5 min)
+
+On Windows, Claude needs Git installed to work with a local folder.
+**Mac users, skip this step** — it's already there on most Macs.
+
+<https://git-scm.com/downloads/win> → run the downloaded file → **click Next through every default
+option** → Install.
+
+You don't need to know what it does. Just get it installed.
+
+---
+
+## Step 6. Install the Claude desktop app and connect the folder (10 min)
+
+This is the important part.
+
+1. Download and install the desktop app from <https://claude.ai/download>
+   (same as Step 2 — drag to Applications on macOS, Next through the installer on Windows)
+2. Launch the app and **log in** with the account you made in Step 1
+3. Click the **Code** tab at the top center
+   - If an "upgrade" prompt appears here → you don't have a paid subscription yet. Go back to Step 1
+4. Choose **Local** as the environment
+5. **Select folder** → pick the notebook folder you opened in Step 4
+6. Leave the model on its default
+
+> The desktop app already has Claude Code built in.
+> **No Node.js, no separate CLI install needed.**
+
+---
+
+## Shortcut — hand the rest to an AI
+
+If you've finished Step 6 (i.e. the Claude desktop app can open a folder), you can skip doing
+Steps 3–5 by hand and let the AI do them instead. Paste this into the input box:
 
 ```
-https://github.com/wonkwonlee/gotsaeng-os-starter 의 SETUP_AGENT.md 를 읽고,
-그 절차대로 내 컴퓨터에 갓생 OS를 세팅해줘.
-설치 위치랑 내 삶의 도메인은 나한테 먼저 물어봐줘.
+Read SETUP_AGENT.md at https://github.com/wonkwonlee/gotsaeng-os-starter
+and set up GotSaeng OS on my computer following that procedure.
+Ask me first where to install it and what life domains I want.
 ```
 
-AI가 저장소를 받아오고, 어디에 설치할지와 어떤 도메인을 쓸지 물어보고, 폴더를 만들고,
-빠진 게 없는지 검증한 뒤 다음 할 일을 알려줍니다.
+The AI fetches the repo, asks where to install it and which domains to use, creates the folder,
+verifies nothing is missing, and tells you what to do next.
 
-> 이때 Claude에게 열어줄 폴더가 하나는 필요합니다. `문서` 폴더를 선택하면 그 안에 만들어줍니다.
+> You still need to give Claude one folder to open. Pick your `Documents` folder and it'll create
+> the vault inside it.
 
-잘 안 되면 그냥 3단계부터 손으로 하세요. 10분이면 됩니다.
+If it doesn't go smoothly, just do Steps 3 through 5 by hand. It only takes 10 minutes.
 
 ---
 
-## 7단계. 첫 명령 (1분)
+## Step 7. The first command (1 min)
 
-입력창에 이렇게 칩니다. 한글로 쳐도 됩니다.
-
-```
-Vault inspect해줘. 지금 상태 리포트해줘.
-```
-
-Claude가 `CLAUDE.md` → `permissions.md` → `index.md` 순서로 읽고 현황을 보고합니다.
-**아무것도 고치지 않습니다.**
-
-이 답이 제대로 나오면 **설치는 끝입니다.**
-
-이어서 한 번 더:
+Type this into the input box.
 
 ```
-오늘 일기 노트 하나 만들어줘.
+Inspect the vault. Report the current state.
 ```
 
-`02_Daily/days/` 아래에 오늘 날짜 노트가 생기고, Obsidian 창에서도 바로 보이면 완성입니다.
+Claude reads `CLAUDE.md` → `permissions.md` → `index.md`, in that order, and reports back.
+**It changes nothing.**
+
+If that comes back cleanly, **the install is done.**
+
+Then one more:
+
+```
+Create today's daily note.
+```
+
+If a note with today's date shows up under `02_Daily/days/` and appears right away in the
+Obsidian window, you're all set.
 
 ---
 
-## 8단계. Obsidian 플러그인 (5분, 권장)
+## Step 8. Obsidian plugins (5 min, recommended)
 
-없어도 전부 동작합니다. 있으면 편합니다.
+Everything works without them. They just make life easier.
 
-Obsidian → 좌측 하단 **설정(⚙️) → Community plugins → Browse** → 이름 검색 → Install → Enable
+Obsidian → bottom-left **Settings (⚙️) → Community plugins → Browse** → search by name →
+Install → Enable
 
-| 플러그인 | 왜 필요한가 |
+| Plugin | Why you need it |
 |---|---|
-| **Templater** | 템플릿의 `<% tp.date.now() %>`가 실제 날짜로 바뀝니다. 사실상 필수 |
-| **Dataview** | 대시보드와 주간 리뷰의 표가 자동으로 채워집니다 |
-| **Tasks** | `#task`를 붙인 할 일이 한 곳에 모입니다 |
+| **Templater** | Turns `<% tp.date.now() %>` in templates into an actual date. Effectively required |
+| **Dataview** | Auto-fills the tables in dashboards and weekly reviews |
+| **Tasks** | Collects everything tagged `#task` into one place |
 
-**Templater는 설정이 하나 더 필요합니다.**
-설정 → Templater → *Template folder location* 에 `00_System/templates` 입력.
-
----
-
-## 이제 뭘 하나
-
-→ **[02. 첫 2주](02-first-week.md)** 로 갑니다. 빈 노트장 앞에서 뭘 써야 하는지가 거기 있습니다.
-
-대부분의 사람이 여기서 멈춥니다. 구조는 다 갖췄는데 채울 게 없어서요.
-02번 문서가 그 문제만 다룹니다.
+**Templater needs one more setting.**
+Settings → Templater → set *Template folder location* to `00_System/templates`.
 
 ---
 
-## 안 될 때
+## What's next
 
-| 증상 | 해결 |
+→ Head to **[02. The first two weeks](02-first-week.md)**. It covers what to actually write in
+front of an empty notebook.
+
+Most people stall out right here — the structure is all there, but nothing to fill it with.
+Doc 02 deals with exactly that problem.
+
+---
+
+## If something goes wrong
+
+| Symptom | Fix |
 |---|---|
-| Code 탭에서 업그레이드하라고 함 | 유료 구독이 안 된 상태 → 1단계 |
-| Windows에서 Local 세션이 안 열림 | Git for Windows 미설치 → 5단계 |
-| Claude가 CLAUDE.md를 못 찾는다고 함 | 폴더를 잘못 선택했을 가능성. `vault` 안쪽이 아니라 `vault` 폴더 **자체**를 선택해야 합니다 |
-| 워크플로우(`triage해줘` 등)가 안 먹음 | 숨김 폴더 `.claude`가 복사 안 됨 → 3단계의 경고 참고. ZIP을 다시 풀어 폴더째 옮기세요 |
-| 노트에 `<% tp.date... %>`가 그대로 보임 | Templater 미설치 → 8단계 |
-| 표가 비어 있음 | Dataview 미설치, 또는 아직 노트가 없어서 정상 |
-| 앱이 한국어로 안 나옴 | Claude는 한국어로 물으면 한국어로 답합니다. 앱 UI 언어와 무관합니다 |
+| The Code tab tells you to upgrade | No paid subscription yet → Step 1 |
+| The Local session won't open on Windows | Git for Windows isn't installed → Step 5 |
+| Claude says it can't find CLAUDE.md | You probably selected the wrong folder — select the `vault` folder **itself**, not something inside it |
+| Workflows (like "triage the inbox") don't fire | The hidden `.claude` folder didn't get copied — see the warning in Step 3. Unzip again and move the whole folder |
+| Notes still show `<% tp.date... %>` literally | Templater isn't installed → Step 8 |
+| Tables show up empty | Dataview isn't installed, or there just aren't any notes yet — both normal |
+| The app won't reply in your language | Claude replies in whatever language you write to it in — unrelated to the app's UI language |
 
-여전히 막히면, Claude에게 그대로 물어보세요. 화면에 뜬 에러 메시지를 복사해서 붙여넣으면 됩니다.
-그게 이 도구를 쓰는 가장 빠른 방법입니다.
+If you're still stuck, just ask Claude directly. Copy whatever error message is on screen and
+paste it in. That's the fastest way to use this tool.
